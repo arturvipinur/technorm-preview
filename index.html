@@ -18,12 +18,12 @@
 }
 @supports (height:1lvh){:root{--vh:1lvh}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#2a95d0;-webkit-text-size-adjust:100%}
-body{font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
+html{background:#f5ce9d;-webkit-text-size-adjust:100%}
+body{background:linear-gradient(#2a95d0 0,#2a95d0 55%,#f5ce9d 55%);font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
 img{display:block;user-select:none;-webkit-user-drag:none}
 
-#track{position:relative;height:640vh}
-#pin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:#2a95d0}
+#track{position:relative;height:640vh;height:calc(var(--vh)*640)}
+#pin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:#f5ce9d}
 .scene{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*.5625);
   transform:translate(-50%,-50%);--u:calc(var(--W)/100);--tu:calc(var(--W)/100*9.4)}
@@ -86,10 +86,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .lead strong{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--orange)}
 
 /* ---------- section 3 beach ---------- */
-#s3{z-index:1}
+#s3{z-index:1;background:#f5ce9d}
 #bbg{transform-origin:50% 52%}
-#bfg{position:absolute;left:0;width:100%;bottom:-1%;transform-origin:50% 100%;will-change:transform}
+#bfg{position:absolute;left:0;width:100%;bottom:-3%;transform-origin:50% 100%;will-change:transform}
 #bfg img{width:100%;height:auto}
+#bfg:after{content:"";position:absolute;left:0;right:0;top:99%;height:80%;background:#f5ce9d}
 #gull{position:absolute;left:auto;right:7%;top:33%;width:13%;height:auto}
 #gull img{width:100%;animation:glide 4.5s ease-in-out infinite alternate}
 @keyframes glide{from{transform:translate(-1vw,.6vw) rotate(-4deg)}to{transform:translate(1vw,-1vw) rotate(4deg)}}
@@ -116,7 +117,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   :root{--k:38vw}
   .mid{width:52%;bottom:20%} #midL{left:-12%} #midR{right:-12%}
   #fgc{width:200%;left:-50%;bottom:-1%}
-  #bfg{width:250%;left:-75%;bottom:-1%}
+  #bfg{width:250%;left:-75%;bottom:-3%}
   #gull{width:30%;right:4%;top:44%;height:auto}
   #s3c{height:48%;top:2%}
   .h3{font-size:clamp(28px,8.4vw,60px)}
@@ -217,6 +218,17 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
 
 <script>
 (function(){
+  // Stable page height: use the LARGEST viewport height ever seen for this width (toolbar collapsed), so the pinned scene
+  // never ends above the visible bottom edge in in-app browsers (Telegram etc.); never shrinks when the toolbar comes back.
+  var probe=document.createElement('div'); probe.style.cssText='position:fixed;left:-9px;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+  var PH=0, PW=0, root=document.documentElement;
+  function measureVh(){
+    var w=window.innerWidth;
+    var h=Math.max(window.innerHeight, probe.offsetHeight||0, root.clientHeight||0, (window.visualViewport&&window.visualViewport.height)||0);
+    if(Math.abs(w-PW)>40){ PH=0; PW=w; }          // new width (rotation / resize) -> start over
+    if(h>PH){ PH=h; root.style.setProperty('--vh',(PH/100)+'px'); }
+  }
+  document.body.appendChild(probe); measureVh();
   var track=document.getElementById('track'), pin=document.getElementById('pin');
   var $=function(id){return document.getElementById(id)};
   var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
@@ -232,6 +244,8 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   function readScroll(){
     var max=track.offsetHeight-pin.offsetHeight;
     target=clamp(window.scrollY/Math.max(1,max),0,1);
+    if(window.scrollY>=document.documentElement.scrollHeight-window.innerHeight-3) target=1;   // really at the bottom -> final scene fully
+
     kick();
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
@@ -388,7 +402,8 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002) kick();
   }
   window.addEventListener('scroll',readScroll,{passive:true});
-  window.addEventListener('resize',function(){readScroll();kick()});
+  window.addEventListener('resize',function(){measureVh();readScroll();kick()});
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',function(){measureVh();readScroll();kick()});
   window.addEventListener('pointermove',function(e){
     if(e.pointerType==='touch') return;
     mx=(e.clientX/window.innerWidth-.5)*2; my=(e.clientY/window.innerHeight-.5)*2; kick();
