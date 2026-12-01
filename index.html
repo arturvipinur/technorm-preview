@@ -60,15 +60,29 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #fgc:before{content:"";position:absolute;left:0;right:0;top:97%;height:300%;background:#dbe8f8}
 
 /* ---------- section 2 ---------- */
-#s2{z-index:3}
-#cloudsFill{position:absolute;inset:0;will-change:transform,opacity}
-#cloudsFill img{width:100%;height:100%;object-fit:cover}
-#s2c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7vw;will-change:transform,opacity}
-.logo{width:clamp(76px,10vw,128px);aspect-ratio:1;border-radius:24%;box-shadow:0 10px 30px rgba(14,42,90,.3);margin-bottom:2.2vh}
-.h2{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1;color:var(--blue);font-size:clamp(46px,10.5vw,170px);letter-spacing:-.025em;
+#s2{z-index:3;background:linear-gradient(#2f8fe3,#8cc6f2)}
+#s2 .stage{overflow:visible}
+.G{position:absolute;will-change:transform,opacity;pointer-events:none}
+#g_sky{left:-2%;top:-6%;width:104%;height:56.7%;transform-origin:50% 100%}
+#g_sky img,#g_sea img{width:100%;height:100%;object-fit:cover}
+#g_sea{left:-6%;top:49.7%;width:112%;height:51%;transform-origin:50% 0}
+#g_wA,#g_wB,#g_cb,#g_cm{left:0;top:0;width:100%;height:100%}
+#g_posts{left:3%;top:41%;width:74%;transform-origin:0 100%}
+#g_posts img{width:100%;height:auto;filter:drop-shadow(0 .6vw .9vw rgba(14,42,90,.25))}
+#g_sand{left:-3%;bottom:-2%;width:106%;transform-origin:50% 100%}
+#g_sand img{width:100%;height:auto}
+#g_haze{left:0;top:42%;width:100%;height:14%;background:linear-gradient(transparent,rgba(235,246,255,.55),transparent);transform-origin:50% 50%}
+.cs{position:absolute;width:calc(var(--w)*var(--cm,1)*1%);height:auto;transform:translate(-50%,-50%);will-change:transform,opacity}
+.cs img{width:100%;height:auto;filter:drop-shadow(0 .7vw 1.2vw rgba(60,110,170,.08))}
+.cfill{position:absolute;inset:-20%;will-change:opacity;background:radial-gradient(ellipse at 50% 50%,#ffffff 0,#eef6fd 40%,#cfe3f6 100%)}
+#s2c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(var(--vh)*3) 6vw 0;will-change:transform,opacity,filter}
+#s2c:before{content:"";position:absolute;left:50%;top:calc(var(--vh)*2);width:min(96vw,1250px);height:calc(var(--vh)*50);transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,.28) 60%,rgba(255,255,255,0));z-index:-1}
+.logo{width:clamp(60px,6vw,96px);aspect-ratio:1;border-radius:24%;box-shadow:0 10px 30px rgba(14,42,90,.3);margin-bottom:1.6vh}
+.h2{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1;color:var(--blue);font-size:clamp(40px,8vw,136px);letter-spacing:-.025em;
   text-shadow:0 .05em 0 rgba(255,255,255,.9)}
 .h2 b{color:var(--orange);font-weight:900}
-.lead{margin-top:3vh;max-width:min(860px,88vw);font-weight:700;font-size:clamp(17px,2.1vw,30px);line-height:1.4;color:var(--blue);text-shadow:0 0 14px rgba(255,255,255,.9)}
+.lead{margin-top:2vh;max-width:min(820px,90vw);font-weight:700;font-size:clamp(15px,1.85vw,27px);line-height:1.4;color:var(--blue);text-shadow:0 0 14px rgba(255,255,255,.9)}
 .lead strong{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--orange)}
 
 /* ---------- section 3 beach ---------- */
@@ -109,6 +123,14 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   .tool{width:var(--wp)!important;left:var(--xp)!important;top:var(--yp)!important}
   .tool img{filter:drop-shadow(0 2vw 2vw rgba(10,40,90,.28))}
   #water{height:38%}
+  .cs{--cm:2.3}
+  #g_sky{left:0;width:100%;top:-8%;height:54.5%}
+  #g_sea{left:0;width:100%;top:45.7%;height:56%}
+  #g_haze{top:38%;height:14%}
+  #g_posts{width:215%;left:-85%;top:46%}
+  #g_sand{width:200%;left:-22%;bottom:-1%}
+  #s2c{padding-top:calc(var(--vh)*5)}
+  #s2c:before{height:calc(var(--vh)*42)}
 }
 @media (prefers-reduced-motion:reduce){.tool img,.arrow,#gull img{animation:none}}
 noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20px}
@@ -134,7 +156,17 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
 
   <!-- section 2: clouds + brand -->
   <div class="scene" id="s2">
-   <div id="cloudsFill"><img src="assets/img/clouds_fill.jpg" alt="" decoding="async"></div>
+   <div class="stage" id="g_stage">
+    <div class="G" id="g_sky"><img src="assets/img/gr_sky.jpg" alt="" decoding="async"></div>
+    <div class="G" id="g_cb"></div>
+    <div class="G" id="g_sea"><img src="assets/img/gr_sea.jpg" alt="" decoding="async"></div>
+    <div class="G" id="g_haze"></div>
+    <div class="G" id="g_cm"></div>
+    <div class="G" id="g_posts"><img src="assets/img/gr_posts.webp" alt="" decoding="async"></div>
+    <div class="G" id="g_sand"><img src="assets/img/gr_sand.webp" alt="" decoding="async"></div>
+    <div class="G" id="g_wB"><div class="cfill" id="fillB"></div></div>
+    <div class="G" id="g_wA"><div class="cfill" id="fillA"></div></div>
+   </div>
    <div id="s2c">
     <img class="logo" src="assets/img/logo.webp" alt="Логотип ТехНорм">
     <h2 class="h2">Тех<b>Норм</b></h2>
@@ -187,7 +219,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   var track=document.getElementById('track');
   var $=function(id){return document.getElementById(id)};
   var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
-         hero:$('hero'),hint:$('hint'),cf:$('cloudsFill'),s2c:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
+         hero:$('hero'),hint:$('hint'),s2c:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
   var man=$('man'),mi=man.querySelector('.mi'),mimgs={};[].forEach.call(mi.children,function(i){mimgs[i.dataset.p]=i});
   var toolEls=[].slice.call(document.querySelectorAll('.tool'));
   var stage=document.querySelector('#hero .stage');
@@ -256,6 +288,38 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     var zf=1-.4*(sm((p-.23)/.06)-sm((p-.52)/.06));
     mi.style.transform='scaleX('+(flip*zf).toFixed(3)+') scaleY('+(sq*zf).toFixed(3)+')';
   }
+
+  // ---- brand section: layered cloud sprites + Baltic groynes scene ----
+  var G={sky:$('g_sky'),sea:$('g_sea'),posts:$('g_posts'),sand:$('g_sand'),haze:$('g_haze'),cb:$('g_cb'),cm:$('g_cm'),wA:$('g_wA'),wB:$('g_wB'),fA:$('fillA'),fB:$('fillB')};
+  // [sprite#, x%, y%, width%]  — wall clouds (cover the screen, then part to the sides / close in again at the end)
+  var WALL=[[1,8,18,46],[4,32,10,44],[2,60,14,48],[5,88,16,46],[3,50,40,52],[6,14,50,48],[2,86,48,48],[4,26,78,50],[1,52,82,52],[5,80,80,50],[3,40,60,40],[6,68,58,42]];
+  var BACK=[[1,12,44,17,.5,.10],[3,30,46,13,.42,.14],[5,52,45,15,.38,.08],[2,74,45,18,.5,.12],[6,92,43,13,.4,.16]];   // small far clouds near the horizon
+  var MID=[[4,6,24,26,.95,.5],[2,95,30,28,.95,.6],[5,92,8,22,.85,.35],[6,4,7,20,.85,.3]];                              // mid clouds at the sides
+  var sprites={wA:[],wB:[],cb:[],cm:[]};
+  function mk(host,list,kind){
+    list.forEach(function(c,i){
+      var d=document.createElement('div'); d.className='cs'; d.style.setProperty('--w',(kind==='w'?c[3]:c[3]));
+      d.style.left=c[1]+'%'; d.style.top=c[2]+'%';
+      var im=document.createElement('img'); im.src='assets/img/cl_'+c[0]+'.webp'; im.alt=''; im.decoding='async'; if(i%2) im.style.transform='scaleX(-1)';
+      d.appendChild(im); host.appendChild(d);
+      sprites[kind==='w'?(host===G.wA?'wA':'wB'):(host===G.cb?'cb':'cm')].push({el:d,c:c,vx:0,vy:0});
+    });
+  }
+  mk(G.wA,WALL,'w'); mk(G.wB,WALL,'w'); mk(G.cb,BACK,'b'); mk(G.cm,MID,'m');
+  // outward direction of every wall cloud (left ones leave left, right ones right, centre ones up)
+  [sprites.wA,sprites.wB].forEach(function(L){ L.forEach(function(o){
+    var x=o.c[1],y=o.c[2], vx=(x-50)*2.4, vy=(y-50)*1.1-12;
+    if(Math.abs(x-50)<14){ vx+=(x<50?-1:1)*30; vy-=24; }
+    o.vx=vx; o.vy=vy; }); });
+  function wallPlace(L,u,op,sc,mxp,myp,d0){
+    for(var i=0;i<L.length;i++){
+      var o=L[i], dd=d0+(i%4)*.18;
+      var x=o.vx*u*dd, y=o.vy*u*dd, k=1+sc*u*dd;
+      o.el.style.transform='translate(-50%,-50%) translate3d('+(x*.01*W2+mxp*dd*.5).toFixed(1)+'px,'+(y*.01*H2+myp*dd*.5).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
+      o.el.style.opacity=op;
+    }
+  }
+  var W2=1280,H2=720;
   function frame(){
     raf=0;
     cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0002) cur=target;
@@ -277,14 +341,44 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     E.hero.style.opacity=1-seg(p,.235,.285);
     E.hero.style.visibility=p>.3?'hidden':'visible';
     // section 2
-    var cin=easeOut(seg(p,.2,.3)), cout=seg(p,.56,.7);
-    E.cf.style.opacity=(cin*(1-ease(cout))).toFixed(3);
-    E.cf.style.transform='scale('+(1.5-.5*cin+1.8*ease(cout)).toFixed(3)+')';
-    var sin=easeOut(seg(p,.3,.4)), sout=ease(seg(p,.54,.64));
+    W2=W; H2=H;
+    var s2v=(p>=.18&&p<=.75);
+    document.getElementById('s2').style.visibility=s2v?'visible':'hidden';
+    if(s2v){
+      var uA=ease(seg(p,.2,.40));                                   // entry: wall of clouds parts outward
+      var cpB=ease(seg(p,.5,.62)), cpO=ease(seg(p,.63,.75));         // exit: clouds close in, then we fly through them
+      var uB=(1-cpB)+cpO;
+      var gin=ease(seg(p,.2,.42)), gfl=seg(p,.42,.62), gx=seg(p,.2,.62);   // scene settles in, then keeps drifting forward
+      q=m(.6);  G.sky.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.03*(1-gin)).toFixed(1)+'px,0) scale('+(1.14-.08*gin+.05*gfl).toFixed(4)+')';
+      q=m(1.2); G.sea.style.transform='translate3d('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px,0) scale('+(1.35-.35*gin+.28*gfl).toFixed(4)+')';
+      q=m(1.4); G.haze.style.transform='translate3d('+q[0].toFixed(1)+'px,0,0)';
+      q=m(2.6); G.posts.style.transform='translate3d('+(q[0]-W*.05*gfl).toFixed(1)+'px,'+(q[1]+H*(.22*(1-gin)+.05*gfl)).toFixed(1)+'px,0) scale('+(1.22-.22*gin+.34*gfl).toFixed(4)+')';
+      q=m(4.2); G.sand.style.transform='translate3d('+(q[0]+W*.02*gfl).toFixed(1)+'px,'+(q[1]+H*(.34*(1-gin)+.06*gfl)).toFixed(1)+'px,0) scale('+(1.35-.35*gin+.5*gfl).toFixed(4)+')';
+      // far clouds: slow drift sideways + slight growth (depth), mid clouds: move outward faster
+      q=m(.8);
+      sprites.cb.forEach(function(o,i){ var drift=(o.c[5]*(gx-.3)*W*.5)*(i%2?-1:1);
+        o.el.style.transform='translate(-50%,-50%) translate3d('+(q[0]+drift).toFixed(1)+'px,'+(q[1]).toFixed(1)+'px,0) scale('+(1+.35*gx+.4*gfl).toFixed(3)+')';
+        o.el.style.opacity=(o.c[4]*ease(seg(p,.24,.36))*(1-seg(p,.56,.62))).toFixed(3); });
+      q=m(1.8);
+      sprites.cm.forEach(function(o,i){ var dir=o.c[1]<50?-1:1, k=1+.9*o.c[5]*(gx+gfl*.6);
+        o.el.style.transform='translate(-50%,-50%) translate3d('+(q[0]+dir*W*.16*o.c[5]*(gx+gfl*.6)).toFixed(1)+'px,'+(q[1]+H*.03*Math.sin(p*20+i)).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
+        o.el.style.opacity=(o.c[4]*ease(seg(p,.28,.4))*(1-seg(p,.56,.62))).toFixed(3); });
+      // wall A (entry) and wall B (exit)
+      q=m(3.2);
+      var opA=(1-seg(uA,.7,1)); G.wA.style.visibility=uA>=.999?'hidden':'visible';
+      wallPlace(sprites.wA,uA,opA.toFixed(3),1.5,q[0],q[1],1);
+      G.fA.style.opacity=(1-seg(uA,.0,.5)).toFixed(3);
+      var opB=seg(p,.5,.55)*(1-seg(cpO,.7,1)); G.wB.style.visibility=opB<=0.001?'hidden':'visible';
+      wallPlace(sprites.wB,uB,opB.toFixed(3),1.5,q[0],q[1],1);
+      G.fB.style.opacity=(seg(p,.55,.6)*(1-seg(cpO,.1,.6))).toFixed(3);
+    }
+    // brand text rises from the depth: scale + blur-in, leaves by flying past the camera
+    var sin=easeOut(seg(p,.3,.44)), sout=ease(seg(p,.52,.62));
+    var tb=(1-sin)*10+sout*8;
     E.s2c.style.opacity=(sin*(1-sout)).toFixed(3);
-    E.s2c.style.transform='translateY('+((1-sin)*H*.06).toFixed(1)+'px) scale('+(.82+.18*sin+1.1*sout).toFixed(3)+')';
+    E.s2c.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.07-sout*H*.04+cmy*-4).toFixed(1)+'px,0) scale('+(.55+.45*sin+.5*sout).toFixed(3)+')';
+    E.s2c.style.filter=tb>.3?'blur('+tb.toFixed(1)+'px)':'none';
     E.s2c.style.visibility=(p<.28||p>.66)?'hidden':'visible';
-    document.getElementById('s2').style.visibility=(p<.18||p>.72)?'hidden':'visible';
     // section 3
     var d=ease(seg(p,.5,.86));
     q=m(.5);T(E.bbg,q[0],q[1],1.3-.3*d,1,0,0);
