@@ -16,19 +16,19 @@
   --vh:1vh;
   --W:max(100vw,calc(var(--vh)*177.78));
 }
-@supports (height:1dvh){:root{--vh:1dvh}}
+@supports (height:1lvh){:root{--vh:1lvh}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#2a95d0;-webkit-text-size-adjust:100%}
 body{font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
 img{display:block;user-select:none;-webkit-user-drag:none}
 
 #track{position:relative;height:640vh}
-#pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#2a95d0}
+#pin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:#2a95d0}
 .scene{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*.5625);
   transform:translate(-50%,-50%);--u:calc(var(--W)/100);--tu:calc(var(--W)/100*9.4)}
 .L{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity;pointer-events:none}
-.L>img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.L img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---------- hero layers ---------- */
 #farC,#farF{transform-origin:50% 75%}
@@ -38,7 +38,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .mid{position:absolute;bottom:15%;width:23%}
 #midL{left:-3%} #midR{right:-3%}
 #midLw,#midRw{position:absolute;inset:0}
-.mid img{width:100%;height:auto;filter:drop-shadow(0 1.2vw 1.6vw rgba(10,40,90,.25))}
+.mid img{width:100%;height:auto}
 .tool{position:absolute;transform:translate(-50%,-50%);width:var(--w)}
 .tool img{width:100%;height:auto;filter:drop-shadow(0 .8vw 1vw rgba(10,40,90,.28));animation:float var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes float{from{transform:translateY(-.6vw) rotate(-3deg)}to{transform:translateY(.7vw) rotate(3deg)}}
@@ -57,32 +57,32 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #hint:hover .tip,#hint:focus-within .tip,#hint.show .tip{opacity:1;transform:none}
 #fgc{position:absolute;left:-3%;width:106%;bottom:-23%;transform-origin:50% 100%}
 #fgc img{width:100%;height:auto}
-#fgc:before{content:"";position:absolute;left:0;right:0;top:97%;height:300%;background:#dbe8f8}
+#fgc:before{content:"";position:absolute;left:0;right:0;top:97%;height:300%;background:#dbe8f8 url(assets/img/fg_fill.jpg) 0 0/100% auto repeat-y}
 
-/* ---------- section 2 ---------- */
-#s2{z-index:3;background:linear-gradient(#2f8fe3,#8cc6f2)}
+/* ---------- section 2: Kaliningrad from above ---------- */
+#s2{z-index:3}
 #s2 .stage{overflow:visible}
-.G{position:absolute;will-change:transform,opacity;pointer-events:none}
-#g_sky{left:-2%;top:-6%;width:104%;height:56.7%;transform-origin:50% 100%}
-#g_sky img,#g_sea img{width:100%;height:100%;object-fit:cover}
-#g_sea{left:-6%;top:49.7%;width:112%;height:51%;transform-origin:50% 0}
-#g_wA,#g_wB,#g_cb,#g_cm{left:0;top:0;width:100%;height:100%}
-#g_posts{left:3%;top:41%;width:74%;transform-origin:0 100%}
-#g_posts img{width:100%;height:auto;filter:drop-shadow(0 .6vw .9vw rgba(14,42,90,.25))}
-#g_sand{left:-3%;bottom:-2%;width:106%;transform-origin:50% 100%}
-#g_sand img{width:100%;height:auto}
-#g_haze{left:0;top:42%;width:100%;height:14%;background:linear-gradient(transparent,rgba(235,246,255,.55),transparent);transform-origin:50% 50%}
+.K{position:absolute;will-change:transform;pointer-events:none;backface-visibility:hidden}
+#k_sky{left:-8%;top:-12%;width:116%;height:124%}
+#k_sky img{width:100%;height:100%;object-fit:cover}
+#k_gw{left:-4%;top:46%;width:108%;transform-origin:50% 0}
+#k_gw img{width:100%;height:auto}
+#k_near{left:-4%;top:46%;width:108%;transform-origin:50% 0}
+#k_near img{width:100%;height:auto}
+#k_wisp{left:0;top:0;width:100%;height:100%}
+.wp{position:absolute;width:62%;will-change:transform,opacity}
+.wp img{width:100%;height:auto}
+#g_wA,#g_wB{left:0;top:0;width:100%;height:100%}
 .cs{position:absolute;width:calc(var(--w)*var(--cm,1)*1%);height:auto;transform:translate(-50%,-50%);will-change:transform,opacity}
-.cs img{width:100%;height:auto;filter:drop-shadow(0 .7vw 1.2vw rgba(60,110,170,.08))}
-.cfill{position:absolute;inset:-20%;will-change:opacity;background:radial-gradient(ellipse at 50% 50%,#ffffff 0,#eef6fd 40%,#cfe3f6 100%)}
-#s2c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(var(--vh)*3) 6vw 0;will-change:transform,opacity,filter}
-#s2c:before{content:"";position:absolute;left:50%;top:calc(var(--vh)*2);width:min(96vw,1250px);height:calc(var(--vh)*50);transform:translateX(-50%);
-  background:radial-gradient(closest-side,rgba(255,255,255,.62),rgba(255,255,255,.28) 60%,rgba(255,255,255,0));z-index:-1}
-.logo{width:clamp(60px,6vw,96px);aspect-ratio:1;border-radius:24%;box-shadow:0 10px 30px rgba(14,42,90,.3);margin-bottom:1.6vh}
-.h2{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1;color:var(--blue);font-size:clamp(40px,8vw,136px);letter-spacing:-.025em;
-  text-shadow:0 .05em 0 rgba(255,255,255,.9)}
+.cs img{width:100%;height:auto}
+.cfill{position:absolute;inset:0;background:#e9f3fc}
+#s2c{--u:calc(var(--W)/100);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--vh)*3.2) 4vw 0;will-change:transform,opacity}
+#s2card{background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*3.2) calc(var(--u)*1.7);text-align:center;max-width:min(94vw,calc(var(--u)*62));
+  box-shadow:0 .9vw 2.6vw rgba(14,42,90,.28),0 0 0 calc(var(--u)*.3) rgba(255,255,255,.55)}
+.logo{width:clamp(52px,calc(var(--u)*5),92px);aspect-ratio:1;border-radius:24%;box-shadow:0 6px 18px rgba(14,42,90,.25);margin:0 auto calc(var(--u)*.7)}
+.h2{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1;color:var(--blue);font-size:clamp(34px,calc(var(--u)*7.4),136px);letter-spacing:-.025em}
 .h2 b{color:var(--orange);font-weight:900}
-.lead{margin-top:2vh;max-width:min(820px,90vw);font-weight:700;font-size:clamp(15px,1.85vw,27px);line-height:1.4;color:var(--blue);text-shadow:0 0 14px rgba(255,255,255,.9)}
+.lead{margin-top:calc(var(--u)*1);font-weight:700;font-size:clamp(14px,calc(var(--u)*1.6),27px);line-height:1.4;color:var(--navy)}
 .lead strong{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--orange)}
 
 /* ---------- section 3 beach ---------- */
@@ -107,30 +107,32 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 :root{--k:min(19.6vw,23.8vh)}
 #man{position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none;will-change:transform}
 #man .mi{position:absolute;left:calc(var(--k)*-.493);top:calc(var(--k)*-1.0045);width:calc(var(--k)*.986);height:calc(var(--k)*1.0045);transform-origin:50% 100%}
-#man img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 .6vw .8vw rgba(14,42,90,.3))}
+#man img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 /* ---------- portrait / phones ---------- */
 @media (max-aspect-ratio:1/1){
   .stage{width:100vw;height:100vh;height:calc(var(--vh)*100);--u:1vw;--tu:19vw}
-  #farC .far{width:135%;left:-35%;bottom:34%} #farF .far{width:140%;right:-45%;bottom:27%}
-  #titleW{top:20%} #titleW .card{--lw:78}
+  #farC .far{width:150%;left:-38%;bottom:27%} #farF .far{width:140%;right:-45%;bottom:22%}
+  #titleW{top:11.5%} #titleW .card{--lw:70}
   :root{--k:38vw}
-  .mid{width:56%;bottom:25%} #midL{left:-14%} #midR{right:-14%}
-  #fgc{width:230%;left:-65%;bottom:-1%}
+  .mid{width:52%;bottom:20%} #midL{left:-12%} #midR{right:-12%}
+  #fgc{width:200%;left:-50%;bottom:-1%}
   #bfg{width:250%;left:-75%;bottom:-1%}
   #gull{width:30%;right:4%;top:44%;height:auto}
   #s3c{height:48%;top:2%}
   .h3{font-size:clamp(28px,8.4vw,60px)}
   .tool{width:var(--wp)!important;left:var(--xp)!important;top:var(--yp)!important}
-  .tool img{filter:drop-shadow(0 2vw 2vw rgba(10,40,90,.28))}
+  .tool img{animation-duration:calc(var(--d,5s)*1.4)}
   #water{height:38%}
-  .cs{--cm:2.3}
-  #g_sky{left:0;width:100%;top:-8%;height:54.5%}
-  #g_sea{left:0;width:100%;top:45.7%;height:56%}
-  #g_haze{top:38%;height:14%}
-  #g_posts{width:215%;left:-85%;top:46%}
-  #g_sand{width:200%;left:-22%;bottom:-1%}
-  #s2c{padding-top:calc(var(--vh)*5)}
-  #s2c:before{height:calc(var(--vh)*42)}
+  .cs{--cm:2.0}
+  #k_gw{left:-16%;top:39%;width:132%}
+  #k_near{left:-16%;top:39%;width:132%}
+  .wp{width:120%}
+  #s2c{padding-top:calc(var(--vh)*3.4)}
+  #s2card{max-width:92vw;padding:3.6vw 5vw 4vw;border-radius:5vw}
+  .logo{width:15vw;margin-bottom:2vw}
+  #s2c{--u:1vw}
+  .h2{font-size:12.4vw}
+  .lead{font-size:3.9vw;margin-top:2.4vw}
 }
 @media (prefers-reduced-motion:reduce){.tool img,.arrow,#gull img{animation:none}}
 noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20px}
@@ -143,7 +145,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   <!-- final scene: sand path between dunes to the Baltic -->
   <div class="scene" id="s3">
    <div class="stage">
-    <div class="L" id="bbg"><img class="fill" src="assets/img/beach_bg.jpg" alt="" decoding="async"></div>
+    <div class="L" id="bbg"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/beach_bg_port.jpg"><img class="fill" src="assets/img/beach_bg.jpg" alt="" decoding="async"></picture></div>
     <div class="L" id="gull"><img src="assets/img/seagull.webp" alt="Чайка Норма в оранжевой каске" decoding="async"></div>
     <div class="L" id="bfgL"><div id="bfg"><img src="assets/img/beach_fg.webp" alt="" decoding="async"></div></div>
    </div>
@@ -154,23 +156,22 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
    </div>
   </div>
 
-  <!-- section 2: clouds + brand -->
+  <!-- section 2: Kaliningrad from above -->
   <div class="scene" id="s2">
    <div class="stage" id="g_stage">
-    <div class="G" id="g_sky"><img src="assets/img/gr_sky.jpg" alt="" decoding="async"></div>
-    <div class="G" id="g_cb"></div>
-    <div class="G" id="g_sea"><img src="assets/img/gr_sea.jpg" alt="" decoding="async"></div>
-    <div class="G" id="g_haze"></div>
-    <div class="G" id="g_cm"></div>
-    <div class="G" id="g_posts"><img src="assets/img/gr_posts.webp" alt="" decoding="async"></div>
-    <div class="G" id="g_sand"><img src="assets/img/gr_sand.webp" alt="" decoding="async"></div>
-    <div class="G" id="g_wB"><div class="cfill" id="fillB"></div></div>
-    <div class="G" id="g_wA"><div class="cfill" id="fillA"></div></div>
+    <div class="K" id="k_sky"><img src="assets/img/kgd_sky.jpg" alt="" decoding="async"></div>
+    <div class="K" id="k_gw"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/kgd_port.webp"><img src="assets/img/kgd_land.webp" alt="Калининград с высоты: остров Канта, Кафедральный собор, Рыбная деревня и река Преголя" decoding="async"></picture></div>
+    <div class="K" id="k_wisp"><div class="wp" data-y="16" data-v="-.55"><img src="assets/img/wisp_1.webp" alt=""></div><div class="wp" data-y="43" data-v=".7"><img src="assets/img/wisp_2.webp" alt=""></div><div class="wp" data-y="66" data-v="-1.0"><img src="assets/img/wisp_3.webp" alt=""></div></div>
+    <div class="K" id="k_near"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/kgd_port_n.webp"><img src="assets/img/kgd_land_n.webp" alt="" decoding="async"></picture></div>
+    <div class="K" id="g_wB"><div class="cfill" id="fillB"></div></div>
+    <div class="K" id="g_wA"><div class="cfill" id="fillA"></div></div>
    </div>
    <div id="s2c">
-    <img class="logo" src="assets/img/logo.webp" alt="Логотип ТехНорм">
-    <h2 class="h2">Тех<b>Норм</b></h2>
-    <p class="lead"><strong>ТЕХНОРМ</strong> — приёмка, стройконтроль и обследование недвижимости. Калининград и область</p>
+    <div id="s2card">
+     <img class="logo" src="assets/img/logo.webp" alt="Логотип ТехНорм">
+     <h2 class="h2">Тех<b>Норм</b></h2>
+     <p class="lead"><strong>ТЕХНОРМ</strong> — приёмка, стройконтроль и обследование недвижимости. Калининград и область</p>
+    </div>
    </div>
   </div>
 
@@ -186,12 +187,12 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
       <div id="midRw" class="L"><div class="mid" id="midR"><img src="assets/img/mid_right.webp" alt="Новостройки" decoding="async"></div></div>
     </div>
     <div class="L" id="tools">
-      <div class="tool" data-k="1" style="left:17%;top:13%;--w:10.5%;--xp:24%;--yp:19%;--wp:27%"><img src="assets/img/tool_laser.webp" alt="Лазерный уровень с крылышками" style="--d:5.2s"></div>
-      <div class="tool" data-k="1.3" style="left:82%;top:13%;--w:8%;--xp:70%;--yp:15%;--wp:24%"><img src="assets/img/tool_moisture.webp" alt="Влагомер с крылышками" style="--d:4.6s;--dl:-1.2s"></div>
-      <div class="tool" data-k="1.1" style="left:86%;top:38%;--w:8.2%;--xp:84%;--yp:36%;--wp:24%"><img src="assets/img/tool_thermal.webp" alt="Тепловизор с крылышками" style="--d:5.6s;--dl:-2s"></div>
-      <div class="tool" data-k="1.2" style="left:13%;top:38%;--w:9.6%;--xp:17%;--yp:42%;--wp:26%"><img src="assets/img/tool_tape.webp" alt="Рулетка с крылышками" style="--d:4.9s;--dl:-.7s"></div>
-      <div class="tool" data-k="1.5" style="left:23%;top:50%;--w:11%;--xp:25%;--yp:70%;--wp:30%"><img src="assets/img/tool_level.webp" alt="Строительное правило с крылышками" style="--d:5.4s;--dl:-3s"></div>
-      <div class="tool" data-k="1.4" style="left:73%;top:51%;--w:10%;--xp:77%;--yp:68%;--wp:26%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
+      <div class="tool" data-k="1" style="left:17%;top:13%;--w:10.5%;--xp:21%;--yp:23%;--wp:25%"><img src="assets/img/tool_laser.webp" alt="Лазерный уровень с крылышками" style="--d:5.2s"></div>
+      <div class="tool" data-k="1.3" style="left:82%;top:13%;--w:8%;--xp:52%;--yp:27%;--wp:21%"><img src="assets/img/tool_moisture.webp" alt="Влагомер с крылышками" style="--d:4.6s;--dl:-1.2s"></div>
+      <div class="tool" data-k="1.1" style="left:86%;top:38%;--w:8.2%;--xp:80%;--yp:29%;--wp:22%"><img src="assets/img/tool_thermal.webp" alt="Тепловизор с крылышками" style="--d:5.6s;--dl:-2s"></div>
+      <div class="tool" data-k="1.2" style="left:13%;top:38%;--w:9.6%;--xp:15%;--yp:45%;--wp:24%"><img src="assets/img/tool_tape.webp" alt="Рулетка с крылышками" style="--d:4.9s;--dl:-.7s"></div>
+      <div class="tool" data-k="1.5" style="left:23%;top:50%;--w:11%;--xp:36%;--yp:67%;--wp:28%"><img src="assets/img/tool_level.webp" alt="Строительное правило с крылышками" style="--d:5.4s;--dl:-3s"></div>
+      <div class="tool" data-k="1.4" style="left:73%;top:51%;--w:10%;--xp:80%;--yp:62%;--wp:24%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
     </div>
     <div class="L" id="title"><div id="titleW"><div class="card"><img src="assets/img/logo-wide.png" alt="ТехНорм — приёмка, стройконтроль и обследование недвижимости" decoding="async"></div></div></div>
     <div class="L" id="fgcL"><div id="fgc"><img src="assets/img/fg_clouds.webp" alt="" decoding="async"></div></div>
@@ -216,20 +217,20 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
 
 <script>
 (function(){
-  var track=document.getElementById('track');
+  var track=document.getElementById('track'), pin=document.getElementById('pin');
   var $=function(id){return document.getElementById(id)};
   var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
          hero:$('hero'),hint:$('hint'),s2c:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
   var man=$('man'),mi=man.querySelector('.mi'),mimgs={};[].forEach.call(mi.children,function(i){mimgs[i.dataset.p]=i});
   var toolEls=[].slice.call(document.querySelectorAll('.tool'));
   var stage=document.querySelector('#hero .stage');
-  var target=0,cur=0,mx=0,my=0,cmx=0,cmy=0,raf=0;
+  var lastT=0,target=0,cur=0,mx=0,my=0,cmx=0,cmy=0,raf=0;
   var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
   var seg=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
   var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
   var easeOut=function(t){return 1-Math.pow(1-t,3)};
   function readScroll(){
-    var max=track.offsetHeight-window.innerHeight;
+    var max=track.offsetHeight-pin.offsetHeight;
     target=clamp(window.scrollY/Math.max(1,max),0,1);
     kick();
   }
@@ -248,7 +249,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   var sm=function(t){t=clamp(t,0,1);return t*t*(3-2*t)};
   function setW(w,z){ for(var k in mimgs){ mimgs[k].style.opacity=w[k]?1:0; mimgs[k].style.zIndex=z[k]||0; mimgs[k].style.transition='none'; } }
   function placeMan(p){
-    var vw=window.innerWidth, vh=window.innerHeight, P=(vw/vh<1)?PORT:LAND;
+    var vw=pin.offsetWidth, vh=pin.offsetHeight, P=(vw/vh<1)?PORT:LAND;
     var n=HOPS.length, i, h;
     var x=P.x[0], y=P.y[0], phase=0, face=1, arcY=0, sq=1;
     // facing = direction of the next hop (switches once a landing has settled); on the last hop = direction it travelled
@@ -268,12 +269,13 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
         x=x0+(x1-x0)*s; arcY=h[2]*4*s*(1-s); y=y0+(y1-y0)*s-arcY; face=dir;
         if(s<.12) phase=1+sm(s/.12);             // crouch -> push-off
         else if(s<.30) phase=2+sm((s-.12)/.18);  // push-off -> flying
-        else if(s<.62) phase=3;                  // flying (arm forward, legs behind)
-        else if(s<.82) phase=3+sm((s-.62)/.20);  // flying -> legs forward
-        else phase=4+sm((s-.82)/.18);            // pre-landing -> touch down
+        else if(s<.78) phase=3;                  // flying (arm forward, legs behind)
+        else if(s<.86) phase=3+sm((s-.78)/.08);  // flying -> legs forward (only just before touchdown)
+        else phase=4+sm((s-.86)/.14);            // pre-landing -> touch down
+        sq=1-.05*sm((s-.9)/.1);                  // squash starts in the last moment of the flight (continuous with the landing)
         break; }
       if(p>h[1] && p<=h[1]+post){                // landing crouch -> stand
-        var u=(p-h[1])/post; phase=5+sm(u); x=x1;y=y1;face=dir; sq=1-.05*(1-u); break; }
+        var u=(p-h[1])/post; phase=5+sm(u); x=x1;y=y1;face=dir; sq=1-.05*(1-sm(u)); break; }
     }
     // hard sprite switch: exactly ONE pose image is visible at any moment (no cross-fades, no overlap)
     var wIn=1-sm((p-.011)/.009), wOut=sm((p-.83)/.04), wv=Math.max(wIn,wOut);
@@ -289,106 +291,99 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     mi.style.transform='scaleX('+(flip*zf).toFixed(3)+') scaleY('+(sq*zf).toFixed(3)+')';
   }
 
-  // ---- brand section: layered cloud sprites + Baltic groynes scene ----
-  var G={sky:$('g_sky'),sea:$('g_sea'),posts:$('g_posts'),sand:$('g_sand'),haze:$('g_haze'),cb:$('g_cb'),cm:$('g_cm'),wA:$('g_wA'),wB:$('g_wB'),fA:$('fillA'),fB:$('fillB')};
-  // [sprite#, x%, y%, width%]  — wall clouds (cover the screen, then part to the sides / close in again at the end)
-  var WALL=[[1,8,18,46],[4,32,10,44],[2,60,14,48],[5,88,16,46],[3,50,40,52],[6,14,50,48],[2,86,48,48],[4,26,78,50],[1,52,82,52],[5,80,80,50],[3,40,60,40],[6,68,58,42]];
-  var BACK=[[1,12,44,17,.5,.10],[3,30,46,13,.42,.14],[5,52,45,15,.38,.08],[2,74,45,18,.5,.12],[6,92,43,13,.4,.16]];   // small far clouds near the horizon
-  var MID=[[4,6,24,26,.95,.5],[2,95,30,28,.95,.6],[5,92,8,22,.85,.35],[6,4,7,20,.85,.3]];                              // mid clouds at the sides
-  var sprites={wA:[],wB:[],cb:[],cm:[]};
-  function mk(host,list,kind){
-    list.forEach(function(c,i){
-      var d=document.createElement('div'); d.className='cs'; d.style.setProperty('--w',(kind==='w'?c[3]:c[3]));
+  // ---- brand section: Kaliningrad from above (layered) + cloud walls ----
+  var G={gw:$('k_gw'),sky:$('k_sky'),near:$('k_near'),wisp:$('k_wisp'),wA:$('g_wA'),wB:$('g_wB'),fA:$('fillA'),fB:$('fillB'),card:$('s2card')};
+  var wisps=[].slice.call(document.querySelectorAll('.wp'));
+  // [sprite#, x%, y%, width%] — wall clouds: cover the screen, part to the sides when we come in, close again when we leave
+  var WALLP=[[1,20,6,56],[4,80,8,56],[2,50,16,60],[5,18,28,56],[3,82,30,56],[6,50,38,60],[2,16,50,56],[4,84,52,56],[1,50,60,60],[5,20,72,56],[3,80,74,56],[6,50,84,60],[2,22,94,56],[4,78,94,56]];
+  var WALL=[[1,10,16,50],[4,40,10,46],[2,72,14,50],[5,94,20,46],[3,50,44,56],[6,12,52,50],[2,88,50,50],[4,28,84,52],[1,60,86,54],[5,90,84,48]];
+  var sprites={wA:[],wB:[]};
+  var WLIST=(window.innerWidth/window.innerHeight<1)?WALLP:WALL;
+  function mk(host,key){
+    WLIST.forEach(function(c,i){
+      var d=document.createElement('div'); d.className='cs'; d.style.setProperty('--w',c[3]);
       d.style.left=c[1]+'%'; d.style.top=c[2]+'%';
       var im=document.createElement('img'); im.src='assets/img/cl_'+c[0]+'.webp'; im.alt=''; im.decoding='async'; if(i%2) im.style.transform='scaleX(-1)';
       d.appendChild(im); host.appendChild(d);
-      sprites[kind==='w'?(host===G.wA?'wA':'wB'):(host===G.cb?'cb':'cm')].push({el:d,c:c,vx:0,vy:0});
+      var x=c[1],y=c[2], vx=(x-50)*2.4, vy=(y-50)*1.1-12;
+      if(Math.abs(x-50)<14){ vx+=(x<50?-1:1)*30; vy-=24; }
+      sprites[key].push({el:d,c:c,vx:vx,vy:vy});
     });
   }
-  mk(G.wA,WALL,'w'); mk(G.wB,WALL,'w'); mk(G.cb,BACK,'b'); mk(G.cm,MID,'m');
-  // outward direction of every wall cloud (left ones leave left, right ones right, centre ones up)
-  [sprites.wA,sprites.wB].forEach(function(L){ L.forEach(function(o){
-    var x=o.c[1],y=o.c[2], vx=(x-50)*2.4, vy=(y-50)*1.1-12;
-    if(Math.abs(x-50)<14){ vx+=(x<50?-1:1)*30; vy-=24; }
-    o.vx=vx; o.vy=vy; }); });
-  function wallPlace(L,u,op,sc,mxp,myp,d0){
+  mk(G.wA,'wA'); mk(G.wB,'wB');
+  var W2=1280,H2=720;
+  function wallPlace(L,u,op,sc,mxp,myp){
     for(var i=0;i<L.length;i++){
-      var o=L[i], dd=d0+(i%4)*.18;
+      var o=L[i], dd=1+(i%4)*.18;
       var x=o.vx*u*dd, y=o.vy*u*dd, k=1+sc*u*dd;
       o.el.style.transform='translate(-50%,-50%) translate3d('+(x*.01*W2+mxp*dd*.5).toFixed(1)+'px,'+(y*.01*H2+myp*dd*.5).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
       o.el.style.opacity=op;
     }
   }
-  var W2=1280,H2=720;
   function frame(){
     raf=0;
-    cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0002) cur=target;
+    var now=performance.now(), dt=Math.min(64,now-(lastT||now-16.7)); lastT=now;
+    cur+=(target-cur)*(1-Math.pow(.88,dt/16.7)); if(Math.abs(target-cur)<.0002) cur=target;
     cmx+=(mx-cmx)*.08; cmy+=(my-cmy)*.08;
     var p=cur, H=stage.offsetHeight, W=stage.offsetWidth;
+    var mob=(W/H<1.05)?1:0, gm=mob?.55:1;       // on phones every big layer grows much less (keeps GPU textures small)
     var u=Math.min(W,H*1.78)/100;           // roughly 1% of stage width
     var m=function(d){return [cmx*d*u*0.6,cmy*d*u*0.4]};
     var t=ease(seg(p,0,.26));               // hero push
     var q;
     // hero layers
-    q=m(.25);T(E.sky,q[0],q[1]-H*.02*t,1+.14*t,1,0,0);
-    q=m(.5);T(E.water,q[0],q[1]-H*.03*t,1+.5*t,1,0,0);T(E.farC,q[0]-W*.02*t,q[1]-H*.05*t,1+.55*t,1,0,0);q=m(.8);T(E.farF,q[0]+W*.02*t,q[1]-H*.05*t,1+.75*t,1,0,0);
-    q=m(1.1);T(E.midL,q[0]-W*.1*t,q[1]-H*.1*t,1+1.6*t,1,0,0);
-    T(E.midR,q[0]+W*.1*t,q[1]-H*.1*t,1+1.6*t,1,0,0);
-    q=m(2.2);T(E.tools,q[0],q[1]-H*.2*t,1+2.4*t,1-seg(t,.7,1),0,0);
-    q=m(.9);T(E.title,q[0],q[1]-H*.32*t,1+2*t,1-seg(t,.55,.95),0,0);
-    var tc=Math.pow(t,1.45);q=m(2.8);T(E.fgc,q[0],q[1]-H*1.15*tc,1+1.8*tc,1,0,0);
+    q=m(.25);T(E.sky,q[0],q[1]-H*.02*t,1.04+.1*t*gm,1-seg(p,.13,.21),0,0);
+    q=m(.5);T(E.water,q[0],q[1]-H*.03*t,1.04+.5*t*gm,1,0,0);T(E.farC,q[0]-W*.02*t,q[1]-H*.05*t,1+.55*t*gm,1,0,0);q=m(.8);T(E.farF,q[0]+W*.02*t,q[1]-H*.05*t,1+.75*t*gm,1,0,0);
+    q=m(1.1);T(E.midL,q[0]-W*.1*t,q[1]-H*.1*t,1+1.6*t*gm,1,0,0);
+    T(E.midR,q[0]+W*.1*t,q[1]-H*.1*t,1+1.6*t*gm,1,0,0);
+    q=m(2.2);T(E.tools,q[0],q[1]-H*.2*t,1+2.4*t*gm,1-seg(t,.7,1),0,0);
+    q=m(.9);T(E.title,q[0],q[1]-H*.32*t,1+2*t*gm,1-seg(t,.55,.95),0,0);
+    var tc=Math.pow(t,1.45);q=m(2.8);T(E.fgc,q[0],q[1]-H*1.15*tc,1+1.8*tc*gm,1,0,0);
     E.hint.style.opacity=1-seg(p,0,.05);
     E.hero.style.opacity=1-seg(p,.235,.285);
     E.hero.style.visibility=p>.3?'hidden':'visible';
     // section 2
     W2=W; H2=H;
-    var s2v=(p>=.18&&p<=.75);
-    document.getElementById('s2').style.visibility=s2v?'visible':'hidden';
+    var s2v=(p>=.04&&p<=.76);
+    var s2el=document.getElementById('s2'); s2el.style.visibility=s2v?'visible':'hidden';
     if(s2v){
-      var uA=ease(seg(p,.2,.40));                                   // entry: wall of clouds parts outward
-      var cpB=ease(seg(p,.5,.62)), cpO=ease(seg(p,.63,.75));         // exit: clouds close in, then we fly through them
+      var uA=ease(seg(p,.2,.40));                                    // entry: wall of clouds parts outward
+      var cpB=ease(seg(p,.5,.62)), cpO=ease(seg(p,.63,.75));          // exit: clouds close in, then we fly through them
       var uB=(1-cpB)+cpO;
-      var gin=ease(seg(p,.2,.42)), gfl=seg(p,.42,.62), gx=seg(p,.2,.62);   // scene settles in, then keeps drifting forward
-      q=m(.6);  G.sky.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.03*(1-gin)).toFixed(1)+'px,0) scale('+(1.14-.08*gin+.05*gfl).toFixed(4)+')';
-      q=m(1.2); G.sea.style.transform='translate3d('+q[0].toFixed(1)+'px,'+q[1].toFixed(1)+'px,0) scale('+(1.35-.35*gin+.28*gfl).toFixed(4)+')';
-      q=m(1.4); G.haze.style.transform='translate3d('+q[0].toFixed(1)+'px,0,0)';
-      q=m(2.6); G.posts.style.transform='translate3d('+(q[0]-W*.05*gfl).toFixed(1)+'px,'+(q[1]+H*(.22*(1-gin)+.05*gfl)).toFixed(1)+'px,0) scale('+(1.22-.22*gin+.34*gfl).toFixed(4)+')';
-      q=m(4.2); G.sand.style.transform='translate3d('+(q[0]+W*.02*gfl).toFixed(1)+'px,'+(q[1]+H*(.34*(1-gin)+.06*gfl)).toFixed(1)+'px,0) scale('+(1.35-.35*gin+.5*gfl).toFixed(4)+')';
-      // far clouds: slow drift sideways + slight growth (depth), mid clouds: move outward faster
-      q=m(.8);
-      sprites.cb.forEach(function(o,i){ var drift=(o.c[5]*(gx-.3)*W*.5)*(i%2?-1:1);
-        o.el.style.transform='translate(-50%,-50%) translate3d('+(q[0]+drift).toFixed(1)+'px,'+(q[1]).toFixed(1)+'px,0) scale('+(1+.35*gx+.4*gfl).toFixed(3)+')';
-        o.el.style.opacity=(o.c[4]*ease(seg(p,.24,.36))*(1-seg(p,.56,.62))).toFixed(3); });
-      q=m(1.8);
-      sprites.cm.forEach(function(o,i){ var dir=o.c[1]<50?-1:1, k=1+.9*o.c[5]*(gx+gfl*.6);
-        o.el.style.transform='translate(-50%,-50%) translate3d('+(q[0]+dir*W*.16*o.c[5]*(gx+gfl*.6)).toFixed(1)+'px,'+(q[1]+H*.03*Math.sin(p*20+i)).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
-        o.el.style.opacity=(o.c[4]*ease(seg(p,.28,.4))*(1-seg(p,.56,.62))).toFixed(3); });
+      var gin=ease(seg(p,.2,.42)), hold=seg(p,.42,.56), ex=ease(seg(p,.5,.72));
+      var sceneOn=(p<.635); G.sky.style.display=G.gw.style.display=G.near.style.display=sceneOn?'block':'none'; E.s2c.style.display=sceneOn?'flex':'none';
+      // depth layers: sky (far, slow) < city (mid) < near treetops (fast) < wisps (pass the camera)
+      q=m(.5);  G.sky.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.035*(1-gin)).toFixed(1)+'px,0) scale('+(1.02+.04*gin+.05*hold+.08*ex*gm).toFixed(4)+')';
+      q=m(1.5); G.gw.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.16*(1-gin)-H*.015*hold).toFixed(1)+'px,0) scale('+(1+.06*hold+.30*ex*gm).toFixed(4)+')';
+      q=m(2.1); G.near.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.16*(1-gin)-H*.015*hold).toFixed(1)+'px,0) scale('+(1+.085*hold+.36*ex*gm).toFixed(4)+')';
+      var wop=ease(seg(p,.24,.34))*(1-seg(p,.54,.6)); G.wisp.style.display=wop>.002?'block':'none';
+      q=m(2.2);
+      wisps.forEach(function(el,i){ var v=parseFloat(el.dataset.v), y=parseFloat(el.dataset.y);
+        el.style.top=y+'%'; el.style.left=((v<0?55:-20))+'%';
+        el.style.transform='translate3d('+(q[0]+v*(p-.3)*W*1.6).toFixed(1)+'px,'+q[1].toFixed(1)+'px,0)';
+        el.style.opacity=(wop*(i===1?.55:.45)).toFixed(3); });
       // wall A (entry) and wall B (exit)
       q=m(3.2);
-      var opA=(1-seg(uA,.7,1)); G.wA.style.visibility=uA>=.999?'hidden':'visible';
-      wallPlace(sprites.wA,uA,opA.toFixed(3),1.5,q[0],q[1],1);
-      G.fA.style.opacity=(1-seg(uA,.0,.5)).toFixed(3);
-      var opB=seg(p,.5,.55)*(1-seg(cpO,.7,1)); G.wB.style.visibility=opB<=0.001?'hidden':'visible';
-      wallPlace(sprites.wB,uB,opB.toFixed(3),1.5,q[0],q[1],1);
-      G.fB.style.opacity=(seg(p,.55,.6)*(1-seg(cpO,.1,.6))).toFixed(3);
+      var opA=(1-seg(uA,.7,1)); G.wA.style.display=uA>=.999?'none':'block';
+      if(uA<.999){ wallPlace(sprites.wA,uA,opA.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fA.style.opacity=(1-seg(uA,0,.5)).toFixed(3); }
+      var opB=seg(p,.5,.55)*(1-seg(cpO,.7,1)); G.wB.style.display=opB<=0.001?'none':'block';
+      if(opB>0.001){ wallPlace(sprites.wB,uB,opB.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fB.style.opacity=(seg(p,.55,.6)*(1-seg(cpO,.1,.6))).toFixed(3); }
     }
-    // brand text rises from the depth: scale + blur-in, leaves by flying past the camera
+    // brand card rises from the depth (scale + lift), leaves by flying past the camera
     var sin=easeOut(seg(p,.3,.44)), sout=ease(seg(p,.52,.62));
-    var tb=(1-sin)*10+sout*8;
     E.s2c.style.opacity=(sin*(1-sout)).toFixed(3);
-    E.s2c.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.07-sout*H*.04+cmy*-4).toFixed(1)+'px,0) scale('+(.55+.45*sin+.5*sout).toFixed(3)+')';
-    E.s2c.style.filter=tb>.3?'blur('+tb.toFixed(1)+'px)':'none';
+    E.s2c.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.08-sout*H*.05+cmy*-4).toFixed(1)+'px,0) scale('+(.62+.38*sin+.28*sout).toFixed(3)+')';
     E.s2c.style.visibility=(p<.28||p>.66)?'hidden':'visible';
     // section 3
     var d=ease(seg(p,.5,.86));
-    q=m(.5);T(E.bbg,q[0],q[1],1.3-.3*d,1,0,0);
-    q=m(1.6);E.bfg.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.55*(1-d)).toFixed(1)+'px,0) scale('+(2.1-1.1*d).toFixed(4)+')';
-    q=m(1);E.gull.style.transform='translate3d('+(q[0]+W*.08*(1-d)).toFixed(1)+'px,'+(q[1]-H*.1*(1-d)).toFixed(1)+'px,0) scale('+(1.5-.5*d).toFixed(3)+')';
+    q=m(.5);T(E.bbg,q[0],q[1],1+.3*(1-d)*(mob?.5:1),1,0,0);
+    q=m(1.6);E.bfg.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.55*(1-d)).toFixed(1)+'px,0) scale('+(1+1.1*(1-d)*(mob?.55:1)).toFixed(4)+')';
+    q=m(1);E.gull.style.transform='translate3d('+(q[0]+W*.08*(1-d)).toFixed(1)+'px,'+(q[1]-H*.1*(1-d)).toFixed(1)+'px,0) scale('+(1+.5*(1-d)*(mob?.6:1)).toFixed(3)+')';
     var cin3=easeOut(seg(p,.84,.94));
     E.s3c.style.opacity=cin3.toFixed(3);
     E.s3c.style.transform='translateY('+((1-cin3)*H*.05).toFixed(1)+'px)';
     E.s3c.style.visibility=p<.8?'hidden':'visible';
-    document.getElementById('s3').style.visibility=p<.45?'hidden':'visible';
+    document.getElementById('s3').style.visibility=p<.6?'hidden':'visible';
     placeMan(p);
     if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002) kick();
   }
@@ -405,10 +400,12 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   setTimeout(function(){ if(window.scrollY<10) hint.classList.add('show'); },2500);
   setTimeout(function(){ hint.classList.remove('show'); },6500);
   document.querySelector('[data-cta]').addEventListener('click',function(e){ e.preventDefault(); /* TODO: link to booking form / phone */ });
+  [].forEach.call(mi.children,function(im){ if(im.decode) im.decode().catch(function(){}); });   // decode all poses up-front (no pop-in when scrolling back)
+  [].forEach.call(document.querySelectorAll('.cs img,.wp img,#k_near img,#k_gw img'),function(im){ if(im.decode) im.decode().catch(function(){}); });
   readScroll(); cur=target; frame();
   window.__renderAt=function(p){ target=cur=p; frame(); }; // synchronous, for verification
   window.__setProgress=function(p){ // for previews / debugging
-    window.scrollTo(0,p*(track.offsetHeight-window.innerHeight)); readScroll(); };
+    window.scrollTo(0,p*(track.offsetHeight-pin.offsetHeight)); readScroll(); };
 })();
 </script>
 </body>
