@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ТехНорм — приёмка квартир в Калининграде</title>
+<meta name="description" content="ТехНорм — приёмка, стройконтроль и обследование недвижимости. Калининград и область.">
+<meta name="theme-color" content="#2a95d0">
+<style>
+@font-face{font-family:"Unbounded";src:url(assets/fonts/Unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Playfair";src:url(assets/fonts/PlayfairItalic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/Manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --navy:#0e2a5a; --navy2:#173b7c; --orange:#FE5C0F; --blue:#347CF2; --lw:36;
+  --vh:1vh;
+  --W:max(100vw,calc(var(--vh)*177.78));
+}
+@supports (height:1dvh){:root{--vh:1dvh}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#2a95d0;-webkit-text-size-adjust:100%}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
+img{display:block;user-select:none;-webkit-user-drag:none}
+
+#track{position:relative;height:640vh}
+#pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:#2a95d0}
+.scene{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*.5625);
+  transform:translate(-50%,-50%);--u:calc(var(--W)/100);--tu:calc(var(--W)/100*9.4)}
+.L{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity;pointer-events:none}
+.L>img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- hero layers ---------- */
+#farC,#farF{transform-origin:50% 75%}
+.far{position:absolute;bottom:22%;height:auto}
+#farC .far{left:10%;width:54%} #farF .far{right:6%;width:55%}
+#water{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(#2896d2,#1d7fc0 60%,#1a74b4)}
+.mid{position:absolute;bottom:15%;width:23%}
+#midL{left:-3%} #midR{right:-3%}
+#midLw,#midRw{position:absolute;inset:0}
+.mid img{width:100%;height:auto;filter:drop-shadow(0 1.2vw 1.6vw rgba(10,40,90,.25))}
+.tool{position:absolute;transform:translate(-50%,-50%);width:var(--w)}
+.tool img{width:100%;height:auto;filter:drop-shadow(0 .8vw 1vw rgba(10,40,90,.28));animation:float var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes float{from{transform:translateY(-.6vw) rotate(-3deg)}to{transform:translateY(.7vw) rotate(3deg)}}
+
+#titleW{position:absolute;left:50%;top:22.5%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#titleW .card{background:#fff;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.1) calc(var(--u)*3);box-shadow:0 .8vw 2.6vw rgba(14,42,90,.32),0 0 0 calc(var(--u)*.35) rgba(255,255,255,.55)}
+#titleW .card img{width:calc(var(--u)*var(--lw));height:auto}
+#hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--vh)*5);z-index:5;display:flex;flex-direction:column;align-items:center}
+.arrow{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(14,42,90,.55);display:grid;place-items:center;cursor:pointer;
+  animation:bob 1.8s ease-in-out infinite;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.arrow svg{width:22px;height:22px}
+@keyframes bob{50%{transform:translateY(7px)}}
+.tip{position:absolute;bottom:62px;white-space:nowrap;background:#fff;color:var(--blue);font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;
+  box-shadow:0 6px 20px rgba(14,42,90,.3);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
+.tip:after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
+#hint:hover .tip,#hint:focus-within .tip,#hint.show .tip{opacity:1;transform:none}
+#fgc{position:absolute;left:-3%;width:106%;bottom:-23%;transform-origin:50% 100%}
+#fgc img{width:100%;height:auto}
+#fgc:before{content:"";position:absolute;left:0;right:0;top:97%;height:300%;background:#dbe8f8}
+
+/* ---------- section 2 ---------- */
+#s2{z-index:3}
+#cloudsFill{position:absolute;inset:0;will-change:transform,opacity}
+#cloudsFill img{width:100%;height:100%;object-fit:cover}
+#s2c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7vw;will-change:transform,opacity}
+.logo{width:clamp(76px,10vw,128px);aspect-ratio:1;border-radius:24%;box-shadow:0 10px 30px rgba(14,42,90,.3);margin-bottom:2.2vh}
+.h2{font-family:"Unbounded",sans-serif;font-weight:900;line-height:1;color:var(--blue);font-size:clamp(46px,10.5vw,170px);letter-spacing:-.025em;
+  text-shadow:0 .05em 0 rgba(255,255,255,.9)}
+.h2 b{color:var(--orange);font-weight:900}
+.lead{margin-top:3vh;max-width:min(860px,88vw);font-weight:700;font-size:clamp(17px,2.1vw,30px);line-height:1.4;color:var(--blue);text-shadow:0 0 14px rgba(255,255,255,.9)}
+.lead strong{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--orange)}
+
+/* ---------- section 3 beach ---------- */
+#s3{z-index:1}
+#bbg{transform-origin:50% 52%}
+#bfg{position:absolute;left:0;width:100%;bottom:-1%;transform-origin:50% 100%;will-change:transform}
+#bfg img{width:100%;height:auto}
+#gull{position:absolute;left:auto;right:7%;top:33%;width:13%;height:auto}
+#gull img{width:100%;animation:glide 4.5s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translate(-1vw,.6vw) rotate(-4deg)}to{transform:translate(1vw,-1vw) rotate(4deg)}}
+#s3c{position:absolute;left:0;right:0;top:0;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;will-change:transform,opacity;z-index:4}
+.h3{font-family:"Unbounded",sans-serif;font-weight:900;color:var(--blue);line-height:1.05;font-size:clamp(30px,5.2vw,84px);letter-spacing:-.02em;
+  text-shadow:0 .05em 0 rgba(255,255,255,.95),0 0 .5em rgba(255,255,255,.8)}
+.sub{margin-top:1.6vh;font-weight:800;color:var(--blue);font-size:clamp(15px,1.7vw,24px);text-shadow:0 1px 0 #fff,0 0 12px rgba(255,255,255,.9)}
+.cta{margin-top:3vh;display:inline-block;pointer-events:auto;text-decoration:none;font-family:"Unbounded",sans-serif;font-weight:800;color:#fff;background:var(--orange);
+  font-size:clamp(13px,1.35vw,19px);letter-spacing:.06em;padding:1.15em 2.2em;border-radius:99px;box-shadow:0 8px 0 #b8400a,0 16px 30px rgba(14,42,90,.4);transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(3px);box-shadow:0 5px 0 #b8400a,0 10px 24px rgba(14,42,90,.4)}
+.cta:active{transform:translateY(8px);box-shadow:0 0 0 #b8400a}
+
+/* ---------- hopping inspector ---------- */
+
+:root{--k:min(19.6vw,23.8vh)}
+#man{position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none;will-change:transform}
+#man .mi{position:absolute;left:calc(var(--k)*-.493);top:calc(var(--k)*-1.0045);width:calc(var(--k)*.986);height:calc(var(--k)*1.0045);transform-origin:50% 100%}
+#man img{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:drop-shadow(0 .6vw .8vw rgba(14,42,90,.3))}
+/* ---------- portrait / phones ---------- */
+@media (max-aspect-ratio:1/1){
+  .stage{width:100vw;height:100vh;height:calc(var(--vh)*100);--u:1vw;--tu:19vw}
+  #farC .far{width:135%;left:-35%;bottom:34%} #farF .far{width:140%;right:-45%;bottom:27%}
+  #titleW{top:20%} #titleW .card{--lw:78}
+  :root{--k:38vw}
+  .mid{width:56%;bottom:25%} #midL{left:-14%} #midR{right:-14%}
+  #fgc{width:230%;left:-65%;bottom:-1%}
+  #bfg{width:250%;left:-75%;bottom:-1%}
+  #gull{width:30%;right:4%;top:44%;height:auto}
+  #s3c{height:48%;top:2%}
+  .h3{font-size:clamp(28px,8.4vw,60px)}
+  .tool{width:var(--wp)!important;left:var(--xp)!important;top:var(--yp)!important}
+  .tool img{filter:drop-shadow(0 2vw 2vw rgba(10,40,90,.28))}
+  #water{height:38%}
+}
+@media (prefers-reduced-motion:reduce){.tool img,.arrow,#gull img{animation:none}}
+noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20px}
+</style>
+</head>
+<body>
+<div id="track">
+ <div id="pin">
+
+  <!-- final scene: sand path between dunes to the Baltic -->
+  <div class="scene" id="s3">
+   <div class="stage">
+    <div class="L" id="bbg"><img class="fill" src="assets/img/beach_bg.jpg" alt="" decoding="async"></div>
+    <div class="L" id="gull"><img src="assets/img/seagull.webp" alt="Чайка Норма в оранжевой каске" decoding="async"></div>
+    <div class="L" id="bfgL"><div id="bfg"><img src="assets/img/beach_fg.webp" alt="" decoding="async"></div></div>
+   </div>
+   <div id="s3c">
+    <h2 class="h3">Запишитесь на приёмку</h2>
+    <p class="sub">Независимая приёмка квартиры от застройщика в Калининграде</p>
+    <a class="cta" href="#" data-cta>ЗАПИСАТЬСЯ НА ПРИЁМКУ</a>
+   </div>
+  </div>
+
+  <!-- section 2: clouds + brand -->
+  <div class="scene" id="s2">
+   <div id="cloudsFill"><img src="assets/img/clouds_fill.jpg" alt="" decoding="async"></div>
+   <div id="s2c">
+    <img class="logo" src="assets/img/logo.webp" alt="Логотип ТехНорм">
+    <h2 class="h2">Тех<b>Норм</b></h2>
+    <p class="lead"><strong>ТЕХНОРМ</strong> — приёмка, стройконтроль и обследование недвижимости. Калининград и область</p>
+   </div>
+  </div>
+
+  <!-- hero -->
+  <div class="scene" id="hero" style="z-index:5">
+   <div class="stage">
+    <div class="L" id="sky"><img class="fill" src="assets/img/sky.jpg" alt="" decoding="async"></div>
+    <div class="L" id="waterL"><div id="water"></div></div>
+    <div class="L" id="farC"><img class="far" src="assets/img/cath.webp" alt="Кафедральный собор Кёнигсберга на острове Канта" decoding="async"></div>
+    <div class="L" id="farF"><img class="far" src="assets/img/fish.webp" alt="Рыбная деревня: фахверковые дома и маяк на набережной Преголи" decoding="async"></div>
+    <div class="L" id="mids">
+      <div id="midLw" class="L"><div class="mid" id="midL"><img src="assets/img/mid_left.webp" alt="Новостройки" decoding="async"></div></div>
+      <div id="midRw" class="L"><div class="mid" id="midR"><img src="assets/img/mid_right.webp" alt="Новостройки" decoding="async"></div></div>
+    </div>
+    <div class="L" id="tools">
+      <div class="tool" data-k="1" style="left:17%;top:13%;--w:10.5%;--xp:24%;--yp:19%;--wp:27%"><img src="assets/img/tool_laser.webp" alt="Лазерный уровень с крылышками" style="--d:5.2s"></div>
+      <div class="tool" data-k="1.3" style="left:82%;top:13%;--w:8%;--xp:70%;--yp:15%;--wp:24%"><img src="assets/img/tool_moisture.webp" alt="Влагомер с крылышками" style="--d:4.6s;--dl:-1.2s"></div>
+      <div class="tool" data-k="1.1" style="left:86%;top:38%;--w:8.2%;--xp:84%;--yp:36%;--wp:24%"><img src="assets/img/tool_thermal.webp" alt="Тепловизор с крылышками" style="--d:5.6s;--dl:-2s"></div>
+      <div class="tool" data-k="1.2" style="left:13%;top:38%;--w:9.6%;--xp:17%;--yp:42%;--wp:26%"><img src="assets/img/tool_tape.webp" alt="Рулетка с крылышками" style="--d:4.9s;--dl:-.7s"></div>
+      <div class="tool" data-k="1.5" style="left:23%;top:50%;--w:11%;--xp:25%;--yp:70%;--wp:30%"><img src="assets/img/tool_level.webp" alt="Строительное правило с крылышками" style="--d:5.4s;--dl:-3s"></div>
+      <div class="tool" data-k="1.4" style="left:73%;top:51%;--w:10%;--xp:77%;--yp:68%;--wp:26%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
+    </div>
+    <div class="L" id="title"><div id="titleW"><div class="card"><img src="assets/img/logo-wide.png" alt="ТехНорм — приёмка, стройконтроль и обследование недвижимости" decoding="async"></div></div></div>
+    <div class="L" id="fgcL"><div id="fgc"><img src="assets/img/fg_clouds.webp" alt="" decoding="async"></div></div>
+   </div>
+   <div id="hint"><div class="tip">Крутите вниз — там самое интересное!</div>
+     <button class="arrow" type="button" aria-label="Прокрутить вниз"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></div>
+  </div>
+
+  <div id="man" aria-hidden="true"><div class="mi">
+    <img data-p="wave" src="assets/img/man_wave.webp" alt="">
+    <img data-p="stand" src="assets/img/man_stand.webp" alt="">
+    <img data-p="crouch" src="assets/img/man_crouch.webp" alt="">
+    <img data-p="push" src="assets/img/man_push.webp" alt="">
+    <img data-p="fly" src="assets/img/man_fly.webp" alt="">
+    <img data-p="prelanding" src="assets/img/man_prelanding.webp" alt="">
+    <img data-p="landcrouch" src="assets/img/man_landcrouch.webp" alt="">
+  </div></div>
+
+ </div>
+</div>
+<noscript><p>Для анимации включите JavaScript. ТехНорм — приёмка, стройконтроль и обследование недвижимости. Калининград и область.</p></noscript>
+
+<script>
+(function(){
+  var track=document.getElementById('track');
+  var $=function(id){return document.getElementById(id)};
+  var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
+         hero:$('hero'),hint:$('hint'),cf:$('cloudsFill'),s2c:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
+  var man=$('man'),mi=man.querySelector('.mi'),mimgs={};[].forEach.call(mi.children,function(i){mimgs[i.dataset.p]=i});
+  var toolEls=[].slice.call(document.querySelectorAll('.tool'));
+  var stage=document.querySelector('#hero .stage');
+  var target=0,cur=0,mx=0,my=0,cmx=0,cmy=0,raf=0;
+  var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
+  var seg=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var easeOut=function(t){return 1-Math.pow(1-t,3)};
+  function readScroll(){
+    var max=track.offsetHeight-window.innerHeight;
+    target=clamp(window.scrollY/Math.max(1,max),0,1);
+    kick();
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function T(el,x,y,s,o,px,py){
+    el.style.transform='translate3d('+(x+px).toFixed(1)+'px,'+(y+py).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+    if(o!==undefined) el.style.opacity=o.toFixed(3);
+  }
+
+  // ---- hopping inspector (scroll-driven, reversible: everything is a pure function of progress) ----
+  // frames in order of a jump cycle (phase index): 0 stand, 1 crouch, 2 push-off, 3 fly, 4 pre-landing, 5 landing crouch
+  var CYC=['stand','crouch','push','fly','prelanding','landcrouch'];
+  var LAND={x:[85,13,90,8,92,50],y:[76,76,52,97,97,96]}, PORT={x:[78,16,86,12,86,50],y:[82,80,92,97,97,96]};
+  var HOPS=[[.035,.10,14],[.12,.22,20],[.28,.36,4],[.42,.50,4],[.58,.80,34]]; // t0,t1,arc height (% of viewport)
+  var pre=.014, post=.018;
+  var sm=function(t){t=clamp(t,0,1);return t*t*(3-2*t)};
+  function setW(w,z){ for(var k in mimgs){ mimgs[k].style.opacity=w[k]?1:0; mimgs[k].style.zIndex=z[k]||0; mimgs[k].style.transition='none'; } }
+  function placeMan(p){
+    var vw=window.innerWidth, vh=window.innerHeight, P=(vw/vh<1)?PORT:LAND;
+    var n=HOPS.length, i, h;
+    var x=P.x[0], y=P.y[0], phase=0, face=1, arcY=0, sq=1;
+    // facing = direction of the next hop (switches once a landing has settled); on the last hop = direction it travelled
+    var dirOf=function(k){ return P.x[k+1]>=P.x[k]?1:-1; };
+    face=dirOf(0);
+    for(i=0;i<n;i++){
+      h=HOPS[i];
+      if(p>=h[1]+post){ x=P.x[i+1]; y=P.y[i+1]; face = i+1<n ? dirOf(i+1) : dirOf(i); }
+    }
+    for(i=0;i<n;i++){
+      h=HOPS[i];
+      var x0=P.x[i],y0=P.y[i],x1=P.x[i+1],y1=P.y[i+1], dir=dirOf(i);
+      if(p>=h[0]-pre && p<h[0]){                 // anticipation: stand -> deep crouch
+        phase=sm((p-(h[0]-pre))/pre); x=x0;y=y0;face=dir; break; }
+      if(p>=h[0] && p<=h[1]){                    // in the air
+        var s=(p-h[0])/(h[1]-h[0]);
+        x=x0+(x1-x0)*s; arcY=h[2]*4*s*(1-s); y=y0+(y1-y0)*s-arcY; face=dir;
+        if(s<.12) phase=1+sm(s/.12);             // crouch -> push-off
+        else if(s<.30) phase=2+sm((s-.12)/.18);  // push-off -> flying
+        else if(s<.62) phase=3;                  // flying (arm forward, legs behind)
+        else if(s<.82) phase=3+sm((s-.62)/.20);  // flying -> legs forward
+        else phase=4+sm((s-.82)/.18);            // pre-landing -> touch down
+        break; }
+      if(p>h[1] && p<=h[1]+post){                // landing crouch -> stand
+        var u=(p-h[1])/post; phase=5+sm(u); x=x1;y=y1;face=dir; sq=1-.05*(1-u); break; }
+    }
+    // hard sprite switch: exactly ONE pose image is visible at any moment (no cross-fades, no overlap)
+    var wIn=1-sm((p-.011)/.009), wOut=sm((p-.83)/.04), wv=Math.max(wIn,wOut);
+    var pick, f=Math.floor(phase), fr=phase-f;
+    if(wv>.5) pick='wave';
+    else if(phase>=6) pick='stand';
+    else pick=CYC[(fr>=.5?f+1:f)%6];
+    var w={}, z={}; w[pick]=1; z[pick]=2;
+    setW(w,z);
+    var flip=(wv>.5)?1:face;
+    man.style.transform='translate3d('+(x/100*vw).toFixed(1)+'px,'+(y/100*vh).toFixed(1)+'px,0)';
+    var zf=1-.4*(sm((p-.23)/.06)-sm((p-.52)/.06));
+    mi.style.transform='scaleX('+(flip*zf).toFixed(3)+') scaleY('+(sq*zf).toFixed(3)+')';
+  }
+  function frame(){
+    raf=0;
+    cur+=(target-cur)*.12; if(Math.abs(target-cur)<.0002) cur=target;
+    cmx+=(mx-cmx)*.08; cmy+=(my-cmy)*.08;
+    var p=cur, H=stage.offsetHeight, W=stage.offsetWidth;
+    var u=Math.min(W,H*1.78)/100;           // roughly 1% of stage width
+    var m=function(d){return [cmx*d*u*0.6,cmy*d*u*0.4]};
+    var t=ease(seg(p,0,.26));               // hero push
+    var q;
+    // hero layers
+    q=m(.25);T(E.sky,q[0],q[1]-H*.02*t,1+.14*t,1,0,0);
+    q=m(.5);T(E.water,q[0],q[1]-H*.03*t,1+.5*t,1,0,0);T(E.farC,q[0]-W*.02*t,q[1]-H*.05*t,1+.55*t,1,0,0);q=m(.8);T(E.farF,q[0]+W*.02*t,q[1]-H*.05*t,1+.75*t,1,0,0);
+    q=m(1.1);T(E.midL,q[0]-W*.1*t,q[1]-H*.1*t,1+1.6*t,1,0,0);
+    T(E.midR,q[0]+W*.1*t,q[1]-H*.1*t,1+1.6*t,1,0,0);
+    q=m(2.2);T(E.tools,q[0],q[1]-H*.2*t,1+2.4*t,1-seg(t,.7,1),0,0);
+    q=m(.9);T(E.title,q[0],q[1]-H*.32*t,1+2*t,1-seg(t,.55,.95),0,0);
+    var tc=Math.pow(t,1.45);q=m(2.8);T(E.fgc,q[0],q[1]-H*1.15*tc,1+1.8*tc,1,0,0);
+    E.hint.style.opacity=1-seg(p,0,.05);
+    E.hero.style.opacity=1-seg(p,.235,.285);
+    E.hero.style.visibility=p>.3?'hidden':'visible';
+    // section 2
+    var cin=easeOut(seg(p,.2,.3)), cout=seg(p,.56,.7);
+    E.cf.style.opacity=(cin*(1-ease(cout))).toFixed(3);
+    E.cf.style.transform='scale('+(1.5-.5*cin+1.8*ease(cout)).toFixed(3)+')';
+    var sin=easeOut(seg(p,.3,.4)), sout=ease(seg(p,.54,.64));
+    E.s2c.style.opacity=(sin*(1-sout)).toFixed(3);
+    E.s2c.style.transform='translateY('+((1-sin)*H*.06).toFixed(1)+'px) scale('+(.82+.18*sin+1.1*sout).toFixed(3)+')';
+    E.s2c.style.visibility=(p<.28||p>.66)?'hidden':'visible';
+    document.getElementById('s2').style.visibility=(p<.18||p>.72)?'hidden':'visible';
+    // section 3
+    var d=ease(seg(p,.5,.86));
+    q=m(.5);T(E.bbg,q[0],q[1],1.3-.3*d,1,0,0);
+    q=m(1.6);E.bfg.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.55*(1-d)).toFixed(1)+'px,0) scale('+(2.1-1.1*d).toFixed(4)+')';
+    q=m(1);E.gull.style.transform='translate3d('+(q[0]+W*.08*(1-d)).toFixed(1)+'px,'+(q[1]-H*.1*(1-d)).toFixed(1)+'px,0) scale('+(1.5-.5*d).toFixed(3)+')';
+    var cin3=easeOut(seg(p,.84,.94));
+    E.s3c.style.opacity=cin3.toFixed(3);
+    E.s3c.style.transform='translateY('+((1-cin3)*H*.05).toFixed(1)+'px)';
+    E.s3c.style.visibility=p<.8?'hidden':'visible';
+    document.getElementById('s3').style.visibility=p<.45?'hidden':'visible';
+    placeMan(p);
+    if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002) kick();
+  }
+  window.addEventListener('scroll',readScroll,{passive:true});
+  window.addEventListener('resize',function(){readScroll();kick()});
+  window.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch') return;
+    mx=(e.clientX/window.innerWidth-.5)*2; my=(e.clientY/window.innerHeight-.5)*2; kick();
+  },{passive:true});
+  document.querySelector('.arrow').addEventListener('click',function(){
+    window.scrollTo({top:track.offsetHeight*.36,behavior:'smooth'});
+  });
+  var hint=E.hint; // show tooltip briefly on touch devices
+  setTimeout(function(){ if(window.scrollY<10) hint.classList.add('show'); },2500);
+  setTimeout(function(){ hint.classList.remove('show'); },6500);
+  document.querySelector('[data-cta]').addEventListener('click',function(e){ e.preventDefault(); /* TODO: link to booking form / phone */ });
+  readScroll(); cur=target; frame();
+  window.__renderAt=function(p){ target=cur=p; frame(); }; // synchronous, for verification
+  window.__setProgress=function(p){ // for previews / debugging
+    window.scrollTo(0,p*(track.offsetHeight-window.innerHeight)); readScroll(); };
+})();
+</script>
+</body>
+</html>
