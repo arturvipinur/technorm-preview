@@ -7,6 +7,10 @@
 <title>ТехНорм — приёмка квартир в Калининграде</title>
 <meta name="description" content="ТехНорм — приёмка, стройконтроль и обследование недвижимости. Калининград и область.">
 <meta name="theme-color" content="#2a95d0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 @font-face{font-family:"Unbounded";src:url(assets/fonts/Unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
 @font-face{font-family:"Playfair";src:url(assets/fonts/PlayfairItalic.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
@@ -18,16 +22,16 @@
 }
 @supports (height:1lvh){:root{--vh:1lvh}}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:#f5ce9d;-webkit-text-size-adjust:100%}
-body{background:linear-gradient(#2a95d0 0,#2a95d0 55%,#f5ce9d 55%);font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
+html{background:#eabf8e;-webkit-text-size-adjust:100%}
+body{background:linear-gradient(#2a95d0 0,#2a95d0 55%,#eabf8e 55%);font-family:"Manrope",system-ui,sans-serif;color:var(--navy);overflow-x:hidden}
 img{display:block;user-select:none;-webkit-user-drag:none}
 
 #track{position:relative;height:640vh;height:calc(var(--vh)*640)}
-#pin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:#f5ce9d}
+#pin{position:sticky;top:0;height:100vh;height:calc(var(--vh)*100);overflow:hidden;background:#eabf8e}
 .scene{position:absolute;inset:0;overflow:hidden}
 .stage{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*.5625);
   transform:translate(-50%,-50%);--u:calc(var(--W)/100);--tu:calc(var(--W)/100*9.4)}
-.L{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform,opacity;pointer-events:none}
+.L{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .L img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ---------- hero layers ---------- */
@@ -39,16 +43,16 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #midL{left:-3%} #midR{right:-3%}
 #midLw,#midRw{position:absolute;inset:0}
 .mid img{width:100%;height:auto}
-.tool{position:absolute;transform:translate(-50%,-50%);width:var(--w)}
-.tool img{width:100%;height:auto;filter:drop-shadow(0 .8vw 1vw rgba(10,40,90,.28));animation:float var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
+.tool{position:absolute;translate:-50% -50%;width:var(--w)}
+.tool img{width:124.615%;height:auto;margin:-12.3077%;animation:float var(--d,5s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes float{from{transform:translateY(-.6vw) rotate(-3deg)}to{transform:translateY(.7vw) rotate(3deg)}}
 
-#titleW{position:absolute;left:50%;top:22.5%;transform:translate(-50%,-50%);text-align:center;white-space:nowrap}
+#titleW{position:absolute;left:50%;top:22.5%;translate:-50% -50%;text-align:center;white-space:nowrap}
 #titleW .card{background:#fff;border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.1) calc(var(--u)*3);box-shadow:0 .8vw 2.6vw rgba(14,42,90,.32),0 0 0 calc(var(--u)*.35) rgba(255,255,255,.55)}
 #titleW .card img{width:calc(var(--u)*var(--lw));height:auto}
 #hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--vh)*5);z-index:5;display:flex;flex-direction:column;align-items:center}
-.arrow{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(14,42,90,.55);display:grid;place-items:center;cursor:pointer;
-  animation:bob 1.8s ease-in-out infinite;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.arrow{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:rgba(14,42,90,.62);display:grid;place-items:center;cursor:pointer;
+  animation:bob 1.8s ease-in-out infinite}
 .arrow svg{width:22px;height:22px}
 @keyframes bob{50%{transform:translateY(7px)}}
 .tip{position:absolute;bottom:62px;white-space:nowrap;background:#fff;color:var(--blue);font-weight:800;font-size:14px;padding:9px 14px;border-radius:12px;
@@ -62,21 +66,22 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 /* ---------- section 2: Kaliningrad from above ---------- */
 #s2{z-index:3}
 #s2 .stage{overflow:visible}
-.K{position:absolute;will-change:transform;pointer-events:none;backface-visibility:hidden}
+.K{position:absolute;pointer-events:none}
 #k_sky{left:-8%;top:-12%;width:116%;height:124%}
 #k_sky img{width:100%;height:100%;object-fit:cover}
 #k_gw{left:-4%;top:46%;width:108%;transform-origin:50% 0}
 #k_gw img{width:100%;height:auto}
 #k_near{left:-4%;top:46%;width:108%;transform-origin:50% 0}
-#k_near img{width:100%;height:auto}
+#k_near img{width:100%;height:auto;margin-top:22.448%}
 #k_wisp{left:0;top:0;width:100%;height:100%}
-.wp{position:absolute;width:62%;will-change:transform,opacity}
+.wp{position:absolute;width:62%}
 .wp img{width:100%;height:auto}
 #g_wA,#g_wB{left:0;top:0;width:100%;height:100%}
-.cs{position:absolute;width:calc(var(--w)*var(--cm,1)*1%);height:auto;transform:translate(-50%,-50%);will-change:transform,opacity}
+.cs{position:absolute;width:calc(var(--w)*var(--cm,1)*1%);height:auto;transform:translate(-50%,-50%)}
 .cs img{width:100%;height:auto}
+.cs.on img{will-change:transform}   /* only clouds on screen of the active wall: raster once, then just composite (WebKit) */
 .cfill{position:absolute;inset:0;background:#e9f3fc}
-#s2c{--u:calc(var(--W)/100);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--vh)*3.2) 4vw 0;will-change:transform,opacity}
+#s2c{--u:calc(var(--W)/100);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(var(--vh)*3.2) 4vw 0}
 #s2card{background:#fff;border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.5) calc(var(--u)*3.2) calc(var(--u)*1.7);text-align:center;max-width:min(94vw,calc(var(--u)*62));
   box-shadow:0 .9vw 2.6vw rgba(14,42,90,.28),0 0 0 calc(var(--u)*.3) rgba(255,255,255,.55)}
 .logo{width:clamp(52px,calc(var(--u)*5),92px);aspect-ratio:1;border-radius:24%;box-shadow:0 6px 18px rgba(14,42,90,.25);margin:0 auto calc(var(--u)*.7)}
@@ -86,20 +91,20 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .lead strong{font-family:"Unbounded",sans-serif;font-weight:800;color:var(--orange)}
 
 /* ---------- section 3 beach ---------- */
-#s3{z-index:1;background:#f5ce9d}
+#s3{z-index:1;background:#eabf8e}
 #bbg{transform-origin:50% 52%}
-#bfg{position:absolute;left:0;width:100%;bottom:-3%;transform-origin:50% 100%;will-change:transform}
+#bfg{position:absolute;left:0;width:100%;bottom:-3%;transform-origin:50% 100%}
 #bfg img{width:100%;height:auto}
-#bfg:after{content:"";position:absolute;left:0;right:0;top:99%;height:80%;background:#f5ce9d}
+#bfg:after{content:"";position:absolute;left:0;right:0;top:99%;height:80%;background:#eabf8e}
 #gull{position:absolute;left:auto;right:7%;top:33%;width:13%;height:auto}
 #gull img{width:100%;animation:glide 4.5s ease-in-out infinite alternate}
 @keyframes glide{from{transform:translate(-1vw,.6vw) rotate(-4deg)}to{transform:translate(1vw,-1vw) rotate(4deg)}}
-#s3c{position:absolute;left:0;right:0;top:0;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;will-change:transform,opacity;z-index:4}
+#s3c{position:absolute;left:0;right:0;top:0;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6vw;z-index:4}
 .h3{font-family:"Unbounded",sans-serif;font-weight:900;color:var(--blue);line-height:1.05;font-size:clamp(30px,5.2vw,84px);letter-spacing:-.02em;
   text-shadow:0 .05em 0 rgba(255,255,255,.95),0 0 .5em rgba(255,255,255,.8)}
 .sub{margin-top:1.6vh;font-weight:800;color:var(--blue);font-size:clamp(15px,1.7vw,24px);text-shadow:0 1px 0 #fff,0 0 12px rgba(255,255,255,.9)}
 .cta{margin-top:3vh;display:inline-block;pointer-events:auto;text-decoration:none;font-family:"Unbounded",sans-serif;font-weight:800;color:#fff;background:var(--orange);
-  font-size:clamp(13px,1.35vw,19px);letter-spacing:.06em;padding:1.15em 2.2em;border-radius:99px;box-shadow:0 8px 0 #b8400a,0 16px 30px rgba(14,42,90,.4);transition:transform .15s,box-shadow .15s}
+  font-size:clamp(13px,1.35vw,19px);letter-spacing:.06em;padding:1.15em 2.2em;border-radius:99px;box-shadow:0 8px 0 #b8400a,0 16px 30px rgba(14,42,90,.4);transition:transform .15s,box-shadow .15s;white-space:nowrap;max-width:100%}
 .cta:hover{transform:translateY(3px);box-shadow:0 5px 0 #b8400a,0 10px 24px rgba(14,42,90,.4)}
 .cta:active{transform:translateY(8px);box-shadow:0 0 0 #b8400a}
 
@@ -127,6 +132,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   .cs{--cm:2.0}
   #k_gw{left:-16%;top:39%;width:132%}
   #k_near{left:-16%;top:39%;width:132%}
+  #k_near img{margin-top:58.5%}
   .wp{width:120%}
   #s2c{padding-top:calc(var(--vh)*3.4)}
   #s2card{max-width:92vw;padding:3.6vw 5vw 4vw;border-radius:5vw}
@@ -134,6 +140,27 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   #s2c{--u:1vw}
   .h2{font-size:12.4vw}
   .lead{font-size:3.9vw;margin-top:2.4vw}
+}
+/* ---------- phones held sideways (short landscape): keep cards compact and fully on screen ---------- */
+@media (min-aspect-ratio:1/1) and (max-height:540px){
+  #titleW{top:calc(50% - var(--vh)*50 + var(--vh)*23)} #titleW .card{--lw:27}
+  .tool{top:calc(50% + (var(--ty) - 50) * .66%)!important;width:calc(var(--w)*.9)}
+  #s2c{padding-top:calc(var(--vh)*3)}
+  #s2card{padding:calc(var(--vh)*2.6) calc(var(--vh)*6) calc(var(--vh)*3);border-radius:calc(var(--vh)*4);max-width:min(86vw,calc(var(--vh)*190))}
+  .logo{width:calc(var(--vh)*9.5);min-width:30px;margin-bottom:calc(var(--vh)*1.2)}
+  .h2{font-size:calc(var(--vh)*10.5)}
+  .lead{font-size:max(12px,calc(var(--vh)*3.5));margin-top:calc(var(--vh)*1.6);line-height:1.35}
+  .h3{font-size:calc(var(--vh)*9.5)} .sub{font-size:max(12px,calc(var(--vh)*3.6))} .cta{margin-top:calc(var(--vh)*4);font-size:max(12px,calc(var(--vh)*3.4))}
+}
+/* narrow phones (320-360 px): CTA stays on one line */
+@media (max-width:374px){ #s3c{padding:0 3vw} .cta{font-size:min(12.5px,3.75vw);letter-spacing:.03em;padding:1.15em 1.6em} }
+/* portrait tablets (iPad etc.): smaller logo card, top tools a bit lower -> no overlap */
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:3/5){
+  #titleW .card{--lw:56}
+  .tool{width:calc(var(--wp)*.82)!important}
+  .tool[data-k="1"],.tool[data-k="1.3"],.tool[data-k="1.1"]{top:calc(var(--yp) + 3%)!important}
+  .tool[data-k="1.5"]{top:calc(var(--yp) - 8%)!important;left:calc(var(--xp) - 4%)!important}
+  .tool[data-k="1.4"]{top:calc(var(--yp) - 10%)!important;left:calc(var(--xp) + 6%)!important}
 }
 @media (prefers-reduced-motion:reduce){.tool img,.arrow,#gull img{animation:none}}
 noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20px}
@@ -160,7 +187,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   <!-- section 2: Kaliningrad from above -->
   <div class="scene" id="s2">
    <div class="stage" id="g_stage">
-    <div class="K" id="k_sky"><img src="assets/img/kgd_sky.jpg" alt="" decoding="async"></div>
+    <div class="K" id="k_sky"><picture><source media="(max-aspect-ratio:2/3)" srcset="assets/img/kgd_sky_port.jpg"><img src="assets/img/kgd_sky.jpg" alt="" decoding="async"></picture></div>
     <div class="K" id="k_gw"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/kgd_port.webp"><img src="assets/img/kgd_land.webp" alt="Калининград с высоты: остров Канта, Кафедральный собор, Рыбная деревня и река Преголя" decoding="async"></picture></div>
     <div class="K" id="k_wisp"><div class="wp" data-y="16" data-v="-.55"><img src="assets/img/wisp_1.webp" alt=""></div><div class="wp" data-y="43" data-v=".7"><img src="assets/img/wisp_2.webp" alt=""></div><div class="wp" data-y="66" data-v="-1.0"><img src="assets/img/wisp_3.webp" alt=""></div></div>
     <div class="K" id="k_near"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/img/kgd_port_n.webp"><img src="assets/img/kgd_land_n.webp" alt="" decoding="async"></picture></div>
@@ -179,7 +206,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   <!-- hero -->
   <div class="scene" id="hero" style="z-index:5">
    <div class="stage">
-    <div class="L" id="sky"><img class="fill" src="assets/img/sky.jpg" alt="" decoding="async"></div>
+    <div class="L" id="sky"><picture><source media="(max-aspect-ratio:2/3)" srcset="assets/img/sky_port.jpg"><img class="fill" src="assets/img/sky.jpg" alt="" decoding="async"></picture></div>
     <div class="L" id="waterL"><div id="water"></div></div>
     <div class="L" id="farC"><img class="far" src="assets/img/cath.webp" alt="Кафедральный собор Кёнигсберга на острове Канта" decoding="async"></div>
     <div class="L" id="farF"><img class="far" src="assets/img/fish.webp" alt="Рыбная деревня: фахверковые дома и маяк на набережной Преголи" decoding="async"></div>
@@ -188,14 +215,14 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
       <div id="midRw" class="L"><div class="mid" id="midR"><img src="assets/img/mid_right.webp" alt="Новостройки" decoding="async"></div></div>
     </div>
     <div class="L" id="tools">
-      <div class="tool" data-k="1" style="left:17%;top:13%;--w:10.5%;--xp:21%;--yp:23%;--wp:25%"><img src="assets/img/tool_laser.webp" alt="Лазерный уровень с крылышками" style="--d:5.2s"></div>
-      <div class="tool" data-k="1.3" style="left:82%;top:13%;--w:8%;--xp:52%;--yp:27%;--wp:21%"><img src="assets/img/tool_moisture.webp" alt="Влагомер с крылышками" style="--d:4.6s;--dl:-1.2s"></div>
-      <div class="tool" data-k="1.1" style="left:86%;top:38%;--w:8.2%;--xp:80%;--yp:29%;--wp:22%"><img src="assets/img/tool_thermal.webp" alt="Тепловизор с крылышками" style="--d:5.6s;--dl:-2s"></div>
-      <div class="tool" data-k="1.2" style="left:13%;top:38%;--w:9.6%;--xp:15%;--yp:45%;--wp:24%"><img src="assets/img/tool_tape.webp" alt="Рулетка с крылышками" style="--d:4.9s;--dl:-.7s"></div>
-      <div class="tool" data-k="1.5" style="left:23%;top:50%;--w:11%;--xp:36%;--yp:67%;--wp:28%"><img src="assets/img/tool_level.webp" alt="Строительное правило с крылышками" style="--d:5.4s;--dl:-3s"></div>
-      <div class="tool" data-k="1.4" style="left:73%;top:51%;--w:10%;--xp:80%;--yp:62%;--wp:24%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
+      <div class="tool" data-k="1" style="left:17%;top:13%;--ty:13;--w:10.5%;--xp:21%;--yp:23%;--wp:25%"><img src="assets/img/tool_laser.webp" alt="Лазерный уровень с крылышками" style="--d:5.2s"></div>
+      <div class="tool" data-k="1.3" style="left:82%;top:13%;--ty:13;--w:8%;--xp:52%;--yp:27%;--wp:21%"><img src="assets/img/tool_moisture.webp" alt="Влагомер с крылышками" style="--d:4.6s;--dl:-1.2s"></div>
+      <div class="tool" data-k="1.1" style="left:86%;top:38%;--ty:38;--w:8.2%;--xp:80%;--yp:29%;--wp:22%"><img src="assets/img/tool_thermal.webp" alt="Тепловизор с крылышками" style="--d:5.6s;--dl:-2s"></div>
+      <div class="tool" data-k="1.2" style="left:13%;top:38%;--ty:38;--w:9.6%;--xp:15%;--yp:45%;--wp:24%"><img src="assets/img/tool_tape.webp" alt="Рулетка с крылышками" style="--d:4.9s;--dl:-.7s"></div>
+      <div class="tool" data-k="1.5" style="left:23%;top:50%;--ty:50;--w:11%;--xp:36%;--yp:67%;--wp:28%"><img src="assets/img/tool_level.webp" alt="Строительное правило с крылышками" style="--d:5.4s;--dl:-3s"></div>
+      <div class="tool" data-k="1.4" style="left:73%;top:51%;--ty:51;--w:10%;--xp:80%;--yp:62%;--wp:24%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
     </div>
-    <div class="L" id="title"><div id="titleW"><div class="card"><img src="assets/img/logo-wide.png" alt="ТехНорм — приёмка, стройконтроль и обследование недвижимости" decoding="async"></div></div></div>
+    <div class="L" id="title"><div id="titleW"><div class="card"><img src="assets/img/logo-wide.webp" alt="ТехНорм — приёмка, стройконтроль и обследование недвижимости" decoding="async"></div></div></div>
     <div class="L" id="fgcL"><div id="fgc"><img src="assets/img/fg_clouds.webp" alt="" decoding="async"></div></div>
    </div>
    <div id="hint"><div class="tip">Крутите вниз — там самое интересное!</div>
@@ -232,7 +259,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   var track=document.getElementById('track'), pin=document.getElementById('pin');
   var $=function(id){return document.getElementById(id)};
   var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
-         hero:$('hero'),hint:$('hint'),s2c:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
+         hero:$('hero'),hint:$('hint'),s2c:$('s2c'),s2card:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
   var man=$('man'),mi=man.querySelector('.mi'),mimgs={};[].forEach.call(mi.children,function(i){mimgs[i.dataset.p]=i});
   var toolEls=[].slice.call(document.querySelectorAll('.tool'));
   var stage=document.querySelector('#hero .stage');
@@ -250,8 +277,25 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   }
   function kick(){ if(!raf) raf=requestAnimationFrame(frame); }
   function T(el,x,y,s,o,px,py){
-    el.style.transform='translate3d('+(x+px).toFixed(1)+'px,'+(y+py).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
-    if(o!==undefined) el.style.opacity=o.toFixed(3);
+    var tr='translate3d('+(x+px).toFixed(1)+'px,'+(y+py).toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
+    var L=el.length?el:[el];
+    for(var i=0;i<L.length;i++){ L[i].style.transform=tr; if(o!==undefined) L[i].style.opacity=o.toFixed(3); }
+  }
+  // Light layers: instead of transforming full-stage wrappers (each one = a full-screen texture, very heavy in WebKit),
+  // transform only the visible element, with its transform-origin moved to the wrapper's origin -> identical picture.
+  var RT=[['farC','#farC .far'],['farF','#farF .far'],['water','#water'],['midL','#midL'],['midR','#midR'],['fgc','#fgc'],['title','#titleW',1],['s2card','#s2card'],['tools','.tool',1]];
+  var W0={}; RT.forEach(function(r){ W0[r[0]]=E[r[0]]; });
+  function retarget(){
+    RT.forEach(function(r){
+      var w=W0[r[0]], els=[].slice.call(w.querySelectorAll(r[1]));
+      var co=getComputedStyle(w).transformOrigin.split(' '), ox=parseFloat(co[0]), oy=parseFloat(co[1]);
+      els.forEach(function(c){
+        var lx=0,ly=0,n=c; while(n&&n!==w){ lx+=n.offsetLeft; ly+=n.offsetTop; n=n.offsetParent; }
+        var dx=r[2]?-c.offsetWidth/2:0, dy=r[2]?-c.offsetHeight/2:0;   // elements centred with the CSS translate property
+        c.style.transformOrigin=(ox-lx-dx).toFixed(2)+'px '+(oy-ly-dy).toFixed(2)+'px';
+      });
+      E[r[0]]=els.length===1?els[0]:els;
+    });
   }
 
   // ---- hopping inspector (scroll-driven, reversible: everything is a pure function of progress) ----
@@ -326,14 +370,22 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   }
   mk(G.wA,'wA'); mk(G.wB,'wB');
   var W2=1280,H2=720;
+
   function wallPlace(L,u,op,sc,mxp,myp){
     for(var i=0;i<L.length;i++){
       var o=L[i], dd=1+(i%4)*.18;
       var x=o.vx*u*dd, y=o.vy*u*dd, k=1+sc*u*dd;
-      o.el.style.transform='translate(-50%,-50%) translate3d('+(x*.01*W2+mxp*dd*.5).toFixed(1)+'px,'+(y*.01*H2+myp*dd*.5).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
-      o.el.style.opacity=op;
+      var tx=x*.01*W2+mxp*dd*.5, ty=y*.01*H2+myp*dd*.5;
+      // cull sprites that have flown completely off-screen (no paint / no layer for them)
+      var CM=(W2/H2<=1.0001)?2:1, hw=o.c[3]*CM*.01*W2*k*.5, hh=hw*.6, cx=o.c[1]*.01*W2+tx, cy=o.c[2]*.01*H2+ty;
+      var vis=!(cx+hw<0||cx-hw>W2||cy+hh<0||cy-hh>H2);
+      if(o.v!==vis){ o.el.style.display=vis?'block':'none'; o.el.className=vis?'cs on':'cs'; o.v=vis; }
+      if(!vis) continue;
+      o.el.style.transform='translate(-50%,-50%) translate3d('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
+      if(o.op!==op){ o.el.style.opacity=op; o.op=op; }
     }
   }
+  function wallOff(key,el){ if(el.style.display==='none') return; el.style.display='none'; sprites[key].forEach(function(o){ o.el.className='cs'; o.v=undefined; }); }
   function frame(){
     raf=0;
     var now=performance.now(), dt=Math.min(64,now-(lastT||now-16.7)); lastT=now;
@@ -358,14 +410,18 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     E.hero.style.visibility=p>.3?'hidden':'visible';
     // section 2
     W2=W; H2=H;
-    var s2v=(p>=.04&&p<=.76);
+    var s2v=(p>=.125&&p<=.76);   // hero sky is fully opaque until .13 -> nothing to draw underneath
     var s2el=document.getElementById('s2'); s2el.style.visibility=s2v?'visible':'hidden';
+    if(!s2v){ wallOff('wA',G.wA); wallOff('wB',G.wB); }
     if(s2v){
       var uA=ease(seg(p,.2,.40));                                    // entry: wall of clouds parts outward
       var cpB=ease(seg(p,.5,.62)), cpO=ease(seg(p,.63,.75));          // exit: clouds close in, then we fly through them
       var uB=(1-cpB)+cpO;
       var gin=ease(seg(p,.2,.42)), hold=seg(p,.42,.56), ex=ease(seg(p,.5,.72));
-      var sceneOn=(p<.635); G.sky.style.display=G.gw.style.display=G.near.style.display=sceneOn?'block':'none'; E.s2c.style.display=sceneOn?'flex':'none';
+      var opA=(1-seg(uA,.7,1)), opB=seg(p,.5,.55)*(1-seg(cpO,.7,1));
+      var fa=uA<.999?1-seg(uA,0,.5):0, fb=opB>0.001?seg(p,.55,.6)*(1-seg(cpO,.1,.6)):0;
+      var covered=(fa>=.999&&opA>=.999)||(fb>=.999&&opB>=.999);       // an opaque cloud fill hides the city -> don't draw it
+      var sceneOn=(p<.635)&&!covered; G.sky.style.display=G.gw.style.display=G.near.style.display=sceneOn?'block':'none'; E.s2c.style.display=(p<.635)?'flex':'none';
       // depth layers: sky (far, slow) < city (mid) < near treetops (fast) < wisps (pass the camera)
       q=m(.5);  G.sky.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.035*(1-gin)).toFixed(1)+'px,0) scale('+(1.02+.04*gin+.05*hold+.08*ex*gm).toFixed(4)+')';
       q=m(1.5); G.gw.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.16*(1-gin)-H*.015*hold).toFixed(1)+'px,0) scale('+(1+.06*hold+.30*ex*gm).toFixed(4)+')';
@@ -378,15 +434,15 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
         el.style.opacity=(wop*(i===1?.55:.45)).toFixed(3); });
       // wall A (entry) and wall B (exit)
       q=m(3.2);
-      var opA=(1-seg(uA,.7,1)); G.wA.style.display=uA>=.999?'none':'block';
-      if(uA<.999){ wallPlace(sprites.wA,uA,opA.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fA.style.opacity=(1-seg(uA,0,.5)).toFixed(3); }
-      var opB=seg(p,.5,.55)*(1-seg(cpO,.7,1)); G.wB.style.display=opB<=0.001?'none':'block';
-      if(opB>0.001){ wallPlace(sprites.wB,uB,opB.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fB.style.opacity=(seg(p,.55,.6)*(1-seg(cpO,.1,.6))).toFixed(3); }
+      if(uA>=.999) wallOff('wA',G.wA); else G.wA.style.display='block';
+      if(uA<.999){ wallPlace(sprites.wA,uA,opA.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fA.style.opacity=fa.toFixed(3); G.fA.style.display=fa>.001?'block':'none'; }
+      if(opB<=0.001) wallOff('wB',G.wB); else G.wB.style.display='block';
+      if(opB>0.001){ wallPlace(sprites.wB,uB,opB.toFixed(3),1.4*gm+.2,q[0],q[1]); G.fB.style.opacity=fb.toFixed(3); G.fB.style.display=fb>.001?'block':'none'; }
     }
     // brand card rises from the depth (scale + lift), leaves by flying past the camera
     var sin=easeOut(seg(p,.3,.44)), sout=ease(seg(p,.52,.62));
-    E.s2c.style.opacity=(sin*(1-sout)).toFixed(3);
-    E.s2c.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.08-sout*H*.05+cmy*-4).toFixed(1)+'px,0) scale('+(.62+.38*sin+.28*sout).toFixed(3)+')';
+    E.s2card.style.opacity=(sin*(1-sout)).toFixed(3);
+    E.s2card.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.08-sout*H*.05+cmy*-4).toFixed(1)+'px,0) scale('+(.62+.38*sin+.28*sout).toFixed(3)+')';
     E.s2c.style.visibility=(p<.28||p>.66)?'hidden':'visible';
     // section 3
     var d=ease(seg(p,.5,.86));
@@ -402,8 +458,12 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002) kick();
   }
   window.addEventListener('scroll',readScroll,{passive:true});
-  window.addEventListener('resize',function(){measureVh();readScroll();kick()});
-  if(window.visualViewport) window.visualViewport.addEventListener('resize',function(){measureVh();readScroll();kick()});
+  function onRs(){ measureVh(); retarget(); readScroll(); kick(); }
+  window.addEventListener('resize',onRs);
+  if(window.visualViewport) window.visualViewport.addEventListener('resize',onRs);
+  window.addEventListener('load',function(){ retarget(); kick(); });
+  [].forEach.call(document.querySelectorAll('#titleW img,#s2card img,.tool img'),function(im){ if(!im.complete) im.addEventListener('load',function(){ retarget(); kick(); }); });
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ retarget(); kick(); });
   window.addEventListener('pointermove',function(e){
     if(e.pointerType==='touch') return;
     mx=(e.clientX/window.innerWidth-.5)*2; my=(e.clientY/window.innerHeight-.5)*2; kick();
@@ -417,7 +477,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   document.querySelector('[data-cta]').addEventListener('click',function(e){ e.preventDefault(); /* TODO: link to booking form / phone */ });
   [].forEach.call(mi.children,function(im){ if(im.decode) im.decode().catch(function(){}); });   // decode all poses up-front (no pop-in when scrolling back)
   [].forEach.call(document.querySelectorAll('.cs img,.wp img,#k_near img,#k_gw img'),function(im){ if(im.decode) im.decode().catch(function(){}); });
-  readScroll(); cur=target; frame();
+  retarget(); readScroll(); cur=target; frame();
   window.__renderAt=function(p){ target=cur=p; frame(); }; // synchronous, for verification
   window.__setProgress=function(p){ // for previews / debugging
     window.scrollTo(0,p*(track.offsetHeight-pin.offsetHeight)); readScroll(); };
