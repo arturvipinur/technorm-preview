@@ -134,7 +134,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #man{position:absolute;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none;will-change:transform}
 #man .mi{position:absolute;left:calc(var(--k)*-.493);top:calc(var(--k)*-1.0045);width:calc(var(--k)*.986);height:calc(var(--k)*1.0045);transform-origin:50% 100%}
 #man img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
-#man .warm{position:absolute;inset:0;opacity:0;pointer-events:none;transform-origin:33.04% 35.47%;background-image:url(assets/img/man_wave_arm.webp);background-size:100% 100%;background-repeat:no-repeat}
+#man .warm{position:absolute;inset:0;opacity:0;pointer-events:none;transform-origin:33.04% 35.47%;background-image:url(assets/img/man_wave_arm.webp?v=6);background-size:100% 100%;background-repeat:no-repeat}
 @keyframes waveArm{from{transform:rotate(-4deg)}to{transform:rotate(8deg)}}
 #man.waving .warm{opacity:1;animation:waveArm 1.6s ease-in-out infinite alternate}
 /* ---------- portrait / phones ---------- */
@@ -326,7 +326,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
 
   <div id="man" aria-hidden="true"><div class="mi">
     <img data-p="wave" src="assets/img/man_wave.webp" alt="">
-    <img data-p="wavebody" src="assets/img/man_wave_body.webp" alt="">
+    <img data-p="wavebody" src="assets/img/man_wave_body.webp?v=6" alt="">
     <div class="warm" aria-hidden="true"></div>
     <img data-p="stand" src="assets/img/man_stand.webp" alt="">
     <img data-p="crouch" src="assets/img/man_crouch.webp" alt="">
