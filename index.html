@@ -61,6 +61,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #hint:hover .tip,#hint:focus-within .tip,#hint.show .tip{opacity:1;transform:none}
 #fgc{position:absolute;left:-3%;width:106%;bottom:-23%;transform-origin:50% 100%}
 #fgc img{width:100%;height:auto}
+#fgcCap{display:none}
 #fgc:before{content:"";position:absolute;left:0;right:0;top:97%;height:300%;background:#dbe8f8 url(assets/img/fg_fill.jpg) 0 0/100% auto repeat-y}
 
 /* ---------- section 2: Kaliningrad from above ---------- */
@@ -116,6 +117,11 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #man img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 /* ---------- portrait / phones ---------- */
 @media (max-aspect-ratio:1/1){
+  #track{height:calc(var(--vh)*430)}
+  #s2{display:none!important}
+  #fgc:before{top:91%;z-index:-1;height:520%;background-color:#e4eef9;background-image:url(assets/img/fg_fill_top.jpg),url(assets/img/fg_fill_m.jpg);background-repeat:no-repeat,repeat-y;background-position:0 0,0 0;background-size:100% auto,100% auto}
+  #fgc img{position:relative;z-index:1}
+  #fgcCap{display:block;position:absolute;left:-22%;right:-22%;bottom:65%;height:calc(var(--vh)*150);z-index:0;background-color:#bdc9d8;background-image:url(assets/img/fg_fill_top.jpg),url(assets/img/fg_fill_m.jpg);background-repeat:no-repeat,repeat-y;background-position:0 100%,0 100%;background-size:100% auto,100% auto;pointer-events:none;opacity:0}
   .stage{width:100vw;height:100vh;height:calc(var(--vh)*100);--u:1vw;--tu:19vw}
   #farC .far{width:150%;left:-38%;bottom:27%} #farF .far{width:140%;right:-45%;bottom:22%}
   #titleW{top:11.5%} #titleW .card{--lw:70}
@@ -127,7 +133,12 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   #s3c{height:48%;top:2%}
   .h3{font-size:clamp(28px,8.4vw,60px)}
   .tool{width:var(--wp)!important;left:var(--xp)!important;top:var(--yp)!important}
-  .tool img{animation-duration:calc(var(--d,5s)*1.4)}
+  .tool img{animation-duration:var(--d,5s);animation-name:floatMob}
+  @keyframes floatMob{
+    0%{transform:translateY(-10px) rotate(-5deg) scaleY(1.04)}
+    50%{transform:translateY(0) rotate(0deg) scaleY(.98)}
+    100%{transform:translateY(10px) rotate(5deg) scaleY(1.04)}
+  }
   #water{height:38%}
   .cs{--cm:2.0}
   #k_gw{left:-16%;top:39%;width:132%}
@@ -162,6 +173,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   .tool[data-k="1.5"]{top:calc(var(--yp) - 8%)!important;left:calc(var(--xp) - 4%)!important}
   .tool[data-k="1.4"]{top:calc(var(--yp) - 10%)!important;left:calc(var(--xp) + 6%)!important}
 }
+@media (max-aspect-ratio:1/1) and (prefers-reduced-motion:no-preference){.tool img{animation-timing-function:ease-in-out}}
 @media (prefers-reduced-motion:reduce){.tool img,.arrow,#gull img{animation:none}}
 noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20px}
 </style>
@@ -223,7 +235,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
       <div class="tool" data-k="1.4" style="left:73%;top:51%;--ty:51;--w:10%;--xp:80%;--yp:62%;--wp:24%"><img src="assets/img/tool_flash.webp" alt="Фонарик с крылышками" style="--d:4.4s;--dl:-1.6s"></div>
     </div>
     <div class="L" id="title"><div id="titleW"><div class="card"><img src="assets/img/logo-wide.webp" alt="ТехНорм — приёмка, стройконтроль и обследование недвижимости" decoding="async"></div></div></div>
-    <div class="L" id="fgcL"><div id="fgc"><img src="assets/img/fg_clouds.webp" alt="" decoding="async"></div></div>
+    <div class="L" id="fgcL"><div id="fgc"><img src="assets/img/fg_clouds.webp" alt="" decoding="async"><span id="fgcCap" aria-hidden="true"></span></div></div>
    </div>
    <div id="hint"><div class="tip">Крутите вниз — там самое интересное!</div>
      <button class="arrow" type="button" aria-label="Прокрутить вниз"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button></div>
@@ -259,10 +271,11 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   var track=document.getElementById('track'), pin=document.getElementById('pin');
   var $=function(id){return document.getElementById(id)};
   var E={sky:$('sky'),farC:$('farC'),farF:$('farF'),water:$('waterL'),midL:$('midLw'),midR:$('midRw'),tools:$('tools'),title:$('title'),fgc:$('fgcL'),
-         hero:$('hero'),hint:$('hint'),s2c:$('s2c'),s2card:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c')};
+         hero:$('hero'),hint:$('hint'),s2c:$('s2c'),s2card:$('s2c'),bbg:$('bbg'),bfg:$('bfg'),gull:$('gull'),s3c:$('s3c'),fgcCap:$('fgcCap')};
   var man=$('man'),mi=man.querySelector('.mi'),mimgs={};[].forEach.call(mi.children,function(i){mimgs[i.dataset.p]=i});
   var toolEls=[].slice.call(document.querySelectorAll('.tool'));
   var stage=document.querySelector('#hero .stage');
+  var fgcImg=document.querySelector('#fgc img');
   var lastT=0,target=0,cur=0,mx=0,my=0,cmx=0,cmy=0,raf=0;
   var clamp=function(x,a,b){return Math.min(b,Math.max(a,x))};
   var seg=function(p,a,b){return clamp((p-a)/(b-a),0,1)};
@@ -303,23 +316,39 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
   var CYC=['stand','crouch','push','fly','prelanding','landcrouch'];
   var LAND={x:[85,13,90,8,92,50],y:[76,76,52,97,97,96]}, PORT={x:[78,16,86,12,86,50],y:[82,80,92,97,97,96]};
   var HOPS=[[.035,.10,14],[.12,.22,20],[.28,.36,4],[.42,.50,4],[.58,.80,34]]; // t0,t1,arc height (% of viewport)
+  var HOPS_MOB=[[.20,.36,16],[.44,.62,20],[.68,.84,28]]; // mobile lite: clouds only, no s2 fly-through
+  var HOPS_MOB_IX=[[0,1],[1,3],[3,5]]; // PORT indices per hop on mobile
+  var MOBILE_LITE_FLAG=1; // set 0 to restore full s2 / cloud walls on phones
+  var finWavePhase=0, finWaveIv=0;
+  function syncFinWave(){
+    var lite=MOBILE_LITE_FLAG&&(pin.offsetWidth/pin.offsetHeight<1.05);
+    var want=lite&&cur>.9&&!document.hidden;
+    if(want&&!finWaveIv) finWaveIv=setInterval(function(){ finWavePhase^=1; kick(); },260);
+    else if(!want&&finWaveIv){ clearInterval(finWaveIv); finWaveIv=0; if(cur<=.9) finWavePhase=0; }
+  }
   var pre=.014, post=.018;
   var sm=function(t){t=clamp(t,0,1);return t*t*(3-2*t)};
   function setW(w,z){ for(var k in mimgs){ mimgs[k].style.opacity=w[k]?1:0; mimgs[k].style.zIndex=z[k]||0; mimgs[k].style.transition='none'; } }
   function placeMan(p){
-    var vw=pin.offsetWidth, vh=pin.offsetHeight, P=(vw/vh<1)?PORT:LAND;
-    var n=HOPS.length, i, h;
+    var vw=pin.offsetWidth, vh=pin.offsetHeight, lite=MOBILE_LITE_FLAG&&(vw/vh<1.05);
+    var P=(vw/vh<1)?PORT:LAND;
+    var hopList=lite?HOPS_MOB:HOPS;
+    var n=hopList.length, i, h;
     var x=P.x[0], y=P.y[0], phase=0, face=1, arcY=0, sq=1;
     // facing = direction of the next hop (switches once a landing has settled); on the last hop = direction it travelled
-    var dirOf=function(k){ return P.x[k+1]>=P.x[k]?1:-1; };
+    var ix=function(k){ return lite?HOPS_MOB_IX[k]:[k,k+1]; };
+    var dirOf=function(k){
+      var j=ix(k); return P.x[j[1]]>=P.x[j[0]]?1:-1;
+    };
     face=dirOf(0);
     for(i=0;i<n;i++){
-      h=HOPS[i];
-      if(p>=h[1]+post){ x=P.x[i+1]; y=P.y[i+1]; face = i+1<n ? dirOf(i+1) : dirOf(i); }
+      h=hopList[i];
+      var ij=ix(i);
+      if(p>=h[1]+post){ x=P.x[ij[1]]; y=P.y[ij[1]]; face = i+1<n ? dirOf(i+1) : dirOf(i); }
     }
     for(i=0;i<n;i++){
-      h=HOPS[i];
-      var x0=P.x[i],y0=P.y[i],x1=P.x[i+1],y1=P.y[i+1], dir=dirOf(i);
+      h=hopList[i];
+      var ij=ix(i), x0=P.x[ij[0]],y0=P.y[ij[0]],x1=P.x[ij[1]],y1=P.y[ij[1]], dir=dirOf(i);
       if(p>=h[0]-pre && p<h[0]){                 // anticipation: stand -> deep crouch
         phase=sm((p-(h[0]-pre))/pre); x=x0;y=y0;face=dir; break; }
       if(p>=h[0] && p<=h[1]){                    // in the air
@@ -336,17 +365,22 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
         var u=(p-h[1])/post; phase=5+sm(u); x=x1;y=y1;face=dir; sq=1-.05*(1-sm(u)); break; }
     }
     // hard sprite switch: exactly ONE pose image is visible at any moment (no cross-fades, no overlap)
-    var wIn=1-sm((p-.011)/.009), wOut=sm((p-.83)/.04), wv=Math.max(wIn,wOut);
+    var wIn=1-sm((p-.011)/.009), wOut=lite?0:sm((p-.83)/.04), wv=Math.max(wIn,wOut);
     var pick, f=Math.floor(phase), fr=phase-f;
-    if(wv>.5) pick='wave';
+    if(lite&&p>.9){
+      pick=finWavePhase?'wave':'stand';
+      x=P.x[5]; y=P.y[5]; face=1; sq=1;
+    } else if(wv>.5) pick='wave';
     else if(phase>=6) pick='stand';
     else pick=CYC[(fr>=.5?f+1:f)%6];
     var w={}, z={}; w[pick]=1; z[pick]=2;
     setW(w,z);
-    var flip=(wv>.5)?1:face;
+    var flip=(wv>.5&&!lite)||(lite&&p>.9)?1:face;
     man.style.transform='translate3d('+(x/100*vw).toFixed(1)+'px,'+(y/100*vh).toFixed(1)+'px,0)';
-    var zf=1-.4*(sm((p-.23)/.06)-sm((p-.52)/.06));
-    mi.style.transform='scaleX('+(flip*zf).toFixed(3)+') scaleY('+(sq*zf).toFixed(3)+')';
+    var zf=lite?1:1-.4*(sm((p-.23)/.06)-sm((p-.52)/.06));
+    var sway=(lite&&p>.9)?Math.sin(performance.now()/380)*3:0;
+    var rot=sway?'rotate('+sway.toFixed(2)+'deg) ':'';
+    mi.style.transform=rot+'scaleX('+(flip*zf).toFixed(3)+') scaleY('+(sq*zf).toFixed(3)+')';
   }
 
   // ---- brand section: Kaliningrad from above (layered) + cloud walls ----
@@ -368,7 +402,7 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
       sprites[key].push({el:d,c:c,vx:vx,vy:vy});
     });
   }
-  mk(G.wA,'wA'); mk(G.wB,'wB');
+  if(!(MOBILE_LITE_FLAG&&window.innerWidth/window.innerHeight<1.05)){ mk(G.wA,'wA'); mk(G.wB,'wB'); }
   var W2=1280,H2=720;
 
   function wallPlace(L,u,op,sc,mxp,myp){
@@ -392,26 +426,56 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     cur+=(target-cur)*(1-Math.pow(.88,dt/16.7)); if(Math.abs(target-cur)<.0002) cur=target;
     cmx+=(mx-cmx)*.08; cmy+=(my-cmy)*.08;
     var p=cur, H=stage.offsetHeight, W=stage.offsetWidth;
-    var mob=(W/H<1.05)?1:0, gm=mob?.55:1;       // on phones every big layer grows much less (keeps GPU textures small)
+    var mob=(W/H<1.05)?1:0, MOBILE_LITE=MOBILE_LITE_FLAG&&mob, gm=mob?.55:1;       // on phones every big layer grows much less (keeps GPU textures small)
     var u=Math.min(W,H*1.78)/100;           // roughly 1% of stage width
     var m=function(d){return [cmx*d*u*0.6,cmy*d*u*0.4]};
-    var t=ease(seg(p,0,.26));               // hero push
+    var t=ease(seg(p,0,MOBILE_LITE?.22:.26));               // hero push
     var q;
     // hero layers
-    q=m(.25);T(E.sky,q[0],q[1]-H*.02*t,1.04+.1*t*gm,1-seg(p,.13,.21),0,0);
+    q=m(.25);T(E.sky,q[0],q[1]-H*.02*t,1.04+.1*t*gm,MOBILE_LITE?1:1-seg(p,.13,.21),0,0);
     q=m(.5);T(E.water,q[0],q[1]-H*.03*t,1.04+.5*t*gm,1,0,0);T(E.farC,q[0]-W*.02*t,q[1]-H*.05*t,1+.55*t*gm,1,0,0);q=m(.8);T(E.farF,q[0]+W*.02*t,q[1]-H*.05*t,1+.75*t*gm,1,0,0);
     q=m(1.1);T(E.midL,q[0]-W*.1*t,q[1]-H*.1*t,1+1.6*t*gm,1,0,0);
     T(E.midR,q[0]+W*.1*t,q[1]-H*.1*t,1+1.6*t*gm,1,0,0);
-    q=m(2.2);T(E.tools,q[0],q[1]-H*.2*t,1+2.4*t*gm,1-seg(t,.7,1),0,0);
+    q=m(2.2);
+    if(MOBILE_LITE){
+      var tFade=1-seg(t,.7,1), tb=q[1]-H*.2*t;
+      toolEls.forEach(function(el){
+        var kk=parseFloat(el.dataset.k)||1;
+        T(el,q[0],tb-H*.14*t*kk,1+(2.4+(kk-1)*1.1)*t*gm,tFade,0,0);
+      });
+    } else T(E.tools,q[0],q[1]-H*.2*t,1+2.4*t*gm,1-seg(t,.7,1),0,0);
     q=m(.9);T(E.title,q[0],q[1]-H*.32*t,1+2*t*gm,1-seg(t,.55,.95),0,0);
-    var tc=Math.pow(t,1.45);q=m(2.8);T(E.fgc,q[0],q[1]-H*1.15*tc,1+1.8*tc*gm,1,0,0);
+    var tc=Math.pow(MOBILE_LITE?ease(seg(p,.12,.58)):t,MOBILE_LITE?1.1:1.45);
+    var fgcOp=1;
+    if(MOBILE_LITE) fgcOp=p>=.72?1-ease(seg(p,.72,.84)):1;
+    q=m(2.8);T(E.fgc,q[0],q[1]-H*(MOBILE_LITE?1.02:1.15)*tc,1+(MOBILE_LITE?1.38:1.8)*tc*gm,fgcOp,0,0);
+    if(E.fgcCap){
+      if(MOBILE_LITE&&fgcImg){
+        var pinTop=pin.getBoundingClientRect().top, edgeY=fgcImg.getBoundingClientRect().top-pinTop;
+        var capOn=edgeY<=H*.15;
+        E.fgcCap.style.visibility=capOn?'visible':'hidden';
+        E.fgcCap.style.opacity=capOn?'1':'0';
+      } else { E.fgcCap.style.visibility='hidden'; E.fgcCap.style.opacity='0'; }
+    }
     E.hint.style.opacity=1-seg(p,0,.05);
-    E.hero.style.opacity=1-seg(p,.235,.285);
-    E.hero.style.visibility=p>.3?'hidden':'visible';
+    if(MOBILE_LITE){
+      E.hero.style.opacity='1';
+      E.hero.style.visibility=p>.62?'hidden':'visible';
+    } else {
+      E.hero.style.opacity=1-seg(p,.235,.285);
+      E.hero.style.visibility=p>.3?'hidden':'visible';
+    }
     // section 2
     W2=W; H2=H;
+    var s2el=document.getElementById('s2');
+    if(MOBILE_LITE){
+      s2el.style.visibility='hidden';
+      wallOff('wA',G.wA); wallOff('wB',G.wB);
+      E.s2c.style.display='none';
+      E.s2card.style.opacity='0';
+    } else {
     var s2v=(p>=.125&&p<=.76);   // hero sky is fully opaque until .13 -> nothing to draw underneath
-    var s2el=document.getElementById('s2'); s2el.style.visibility=s2v?'visible':'hidden';
+    s2el.style.visibility=s2v?'visible':'hidden';
     if(!s2v){ wallOff('wA',G.wA); wallOff('wB',G.wB); }
     if(s2v){
       var uA=ease(seg(p,.2,.40));                                    // entry: wall of clouds parts outward
@@ -444,19 +508,22 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     E.s2card.style.opacity=(sin*(1-sout)).toFixed(3);
     E.s2card.style.transform='translate3d('+(cmx*-6).toFixed(1)+'px,'+((1-sin)*H*.08-sout*H*.05+cmy*-4).toFixed(1)+'px,0) scale('+(.62+.38*sin+.28*sout).toFixed(3)+')';
     E.s2c.style.visibility=(p<.28||p>.66)?'hidden':'visible';
+    }
     // section 3
-    var d=ease(seg(p,.5,.86));
+    var d=ease(seg(p,MOBILE_LITE?.52:.5,MOBILE_LITE?.9:.86));
     q=m(.5);T(E.bbg,q[0],q[1],1+.3*(1-d)*(mob?.5:1),1,0,0);
     q=m(1.6);E.bfg.style.transform='translate3d('+q[0].toFixed(1)+'px,'+(q[1]+H*.55*(1-d)).toFixed(1)+'px,0) scale('+(1+1.1*(1-d)*(mob?.55:1)).toFixed(4)+')';
     q=m(1);E.gull.style.transform='translate3d('+(q[0]+W*.08*(1-d)).toFixed(1)+'px,'+(q[1]-H*.1*(1-d)).toFixed(1)+'px,0) scale('+(1+.5*(1-d)*(mob?.6:1)).toFixed(3)+')';
     var cin3=easeOut(seg(p,.84,.94));
     E.s3c.style.opacity=cin3.toFixed(3);
     E.s3c.style.transform='translateY('+((1-cin3)*H*.05).toFixed(1)+'px)';
-    E.s3c.style.visibility=p<.8?'hidden':'visible';
-    document.getElementById('s3').style.visibility=p<.6?'hidden':'visible';
+    E.s3c.style.visibility=p<(MOBILE_LITE?.72:.8)?'hidden':'visible';
+    document.getElementById('s3').style.visibility=p<(MOBILE_LITE?.55:.6)?'hidden':'visible';
     placeMan(p);
-    if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002) kick();
+    syncFinWave();
+    if(Math.abs(target-cur)>0||Math.abs(mx-cmx)>.002||Math.abs(my-cmy)>.002||finWaveIv) kick();
   }
+  document.addEventListener('visibilitychange',function(){ syncFinWave(); kick(); });
   window.addEventListener('scroll',readScroll,{passive:true});
   function onRs(){ measureVh(); retarget(); readScroll(); kick(); }
   window.addEventListener('resize',onRs);
@@ -469,7 +536,8 @@ noscript{position:fixed;inset:0;z-index:99;background:#fff;color:#000;padding:20
     mx=(e.clientX/window.innerWidth-.5)*2; my=(e.clientY/window.innerHeight-.5)*2; kick();
   },{passive:true});
   document.querySelector('.arrow').addEventListener('click',function(){
-    window.scrollTo({top:track.offsetHeight*.36,behavior:'smooth'});
+    var ar=window.innerWidth/window.innerHeight;
+    window.scrollTo({top:track.offsetHeight*(ar<1.05?.32:.36),behavior:'smooth'});
   });
   var hint=E.hint; // show tooltip briefly on touch devices
   setTimeout(function(){ if(window.scrollY<10) hint.classList.add('show'); },2500);
